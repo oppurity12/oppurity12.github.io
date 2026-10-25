@@ -58,8 +58,8 @@
      <p class="page__date" style="margin-top: 0.1em; margin-bottom: 0.5em; color: #7f8c8d;"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
     {% endif %}
 
-    {% if post.collection == 'publications' and post.paperurl %}
-      <div class="pub-links"><a href="{{ post.paperurl }}" target="_blank" rel="noopener">Paper</a></div>
+    {% if post.collection == 'publications' and post.paperurl or post.collection == 'publications' and post.codeurl %}
+      <div class="pub-links">{% if post.paperurl %}<a href="{{ post.paperurl }}" target="_blank" rel="noopener">Paper</a>{% endif %}{% if post.codeurl %}<a href="{{ post.codeurl }}" target="_blank" rel="noopener">Code</a>{% endif %}</div>
     {% endif %}
 
     {% if post.excerpt and site.read_more != 'enabled' %}
