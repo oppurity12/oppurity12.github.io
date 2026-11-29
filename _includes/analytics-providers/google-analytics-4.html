@@ -1,6 +1,12 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id={{site.analytics.google.tracking_id}}"></script>
 <script>
   try {
+    var gaOptParam = new URLSearchParams(window.location.search).get('optout');
+    if (gaOptParam === '1') {
+      localStorage.setItem('ga-optout', '1');
+    } else if (gaOptParam === '0') {
+      localStorage.removeItem('ga-optout');
+    }
     if (localStorage.getItem('ga-optout') === '1') {
       window['ga-disable-{{site.analytics.google.tracking_id}}'] = true;
     }
