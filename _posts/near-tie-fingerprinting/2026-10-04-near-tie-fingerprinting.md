@@ -3,7 +3,7 @@ title: "Language Model Fingerprinting Requires Rethinking Watermark Teachers"
 subtitle: "We rethink whether text watermarks are suitable distillation teachers for model fingerprinting. Aggregation across responses permits sparser signals; near-tie restriction places the bias on plausible tokens, improving generation quality at comparable detectability."
 description: "We revisit the generation-quality cost of watermark-based model fingerprinting and improve the detection–quality trade-off by restricting the teacher’s bias to near-tie tokens."
 post_type: Research
-venue: Preprint
+venue: ICLR 2027
 authors:
   - name: Jeongyeon Hwang
     affil: 1
@@ -32,11 +32,11 @@ tldr:
   - "**We rethink watermark teachers for model fingerprinting**, where aggregating responses permits sparser signals. Our analysis shows that placement matters even at matched teacher strength, motivating **near-tie restriction**: bias only green tokens close to the base model’s top prediction."
   - "**Near-tie improves the detection–quality trade-off**: on Llama-3.1-8B, at comparable worst-case detectability, the PPL ratio drops **6.09 → 1.04** and the judge score improves **3.52 → 7.40** (base 7.51). Improvements hold across four models and query budgets, and near-tie also improves existing watermarking schemes when combined with them."
 bibtex: |
-  @article{hwang2026fingerprinting,
-    title   = {Language Model Fingerprinting Requires Rethinking Watermark Teachers},
-    author  = {Hwang, Jeongyeon and Nasery, Anshul and Oh, Sewoong and Ok, Jungseul},
-    journal = {arXiv preprint arXiv:2610.04169},
-    year    = {2026}
+  @inproceedings{hwang2027fingerprinting,
+    title = {Language Model Fingerprinting Requires Rethinking Watermark Teachers},
+    author = {Hwang, Jeongyeon and Nasery, Anshul and Oh, Sewoong and Ok, Jungseul},
+    booktitle = {International Conference on Learning Representations (ICLR)},
+    year = {2027}
   }
 ---
 
