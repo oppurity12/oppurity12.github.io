@@ -54,6 +54,7 @@ Please feel free to reach out via email at *{firstname}.{lastname}@postech.ac.kr
 ## News
 
 <ul class="news-list">
+<li><span class="news-date">Dec 2026</span>Passed my Ph.D. thesis proposal.</li>
 <li><span class="news-date">Dec 2026</span>A paper on <a href="https://arxiv.org/abs/2610.04169" target="_blank">language model fingerprinting</a> got accepted at ICLR 2027.</li>
 <li><span class="news-date">Jun 2026</span>Selected as a Doctoral Excellence Scholarship recipient by KOSAF.</li>
 <li><span class="news-date">May 2026</span>A paper (<a href="https://arxiv.org/abs/2509.23019" target="_blank">BIRA</a>) got accepted at ICML 2026.</li>
