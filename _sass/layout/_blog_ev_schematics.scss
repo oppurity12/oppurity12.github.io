@@ -1,0 +1,467 @@
+/* E-values post, schematic figures: overview, demands, construction map.
+   Shared tokens and classes live in _blog_ev_base.scss. ASCII-only.
+   These three figures are HTML (cards that reflow on a phone), not SVG, so
+   their text is set in px at the sizes the SVG charts end up at on screen:
+   16.5 title, 14.5 body, 13.5 notes, 13 smallest. */
+
+.ev-sfig {
+  text-align: left;
+  color: var(--global-text-color);
+  font-size: 14.5px;
+  line-height: 1.45;
+
+  b { font-weight: 700; }
+  i { font-style: italic; }
+  svg { max-width: 100%; }
+}
+
+/* keeps "e-values" and the like from breaking at the hyphen */
+.ev-sfig .ev-nw { white-space: nowrap; }
+
+/* The page wraps terms such as "p-value" in spans of its own after load
+   (nowrap.html), so nothing here is styled through a bare "span" selector. */
+
+.ev-sfig__title {
+  margin: 0 0 2px;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.ev-sfig__sub {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ev-ink-2);
+  text-wrap: pretty;
+}
+
+/* A colored mark that carries identity next to a label set in ink. */
+.ev-sfig__key {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ev-mute);
+  font-style: normal;
+
+  &--p { background: var(--ev-p); }
+  &--e { background: var(--ev-e); }
+}
+
+/* ---------- Figure: overview (one run, two currencies) -------------------- */
+
+.ev-s1__data {
+  margin: 0 0 14px;
+  padding: 12px 14px 13px;
+  border-radius: 8px;
+  background: var(--ev-wash);
+}
+
+.ev-s1__datahead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin-bottom: 9px;
+}
+
+.ev-s1__datatitle { font-size: 14.5px; }
+
+.ev-s1__legend {
+  display: inline-flex;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--ev-ink-2);
+
+  > span { display: inline-flex; align-items: center; gap: 6px; }
+}
+
+.ev-s1__flips {
+  display: grid;
+  grid-template-columns: repeat(40, minmax(0, 1fr));
+  row-gap: 7px;
+  justify-items: center;
+}
+
+.ev-s1__coin {
+  display: block;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--ev-mute);
+  border-radius: 50%;
+  font-style: normal;
+
+  &--h { border-color: var(--global-text-color); background: var(--global-text-color); }
+}
+
+/* Each card is a subgrid of seven rows (name, question, plot, answer and the
+   three lines of its table), so the two cards stay level line by line. */
+.ev-s1__lanes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+}
+
+.ev-s1__lane {
+  display: grid;
+  grid-row: span 7;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  min-width: 0;
+  border: 1px solid var(--ev-hair);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ev-s1__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--ev-hair);
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.ev-s1__scale { font-size: 13.5px; font-weight: 400; color: var(--ev-ink-2); }
+
+.ev-s1__lane--p .ev-s1__name { background: color-mix(in srgb, var(--ev-p) 9%, transparent); }
+.ev-s1__lane--e .ev-s1__name { background: color-mix(in srgb, var(--ev-e) 9%, transparent); }
+
+.ev-s1__q {
+  padding: 13px 16px 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Each plot comes in two layouts, drawn at the inner width of the card it is
+   for and never scaled up, so its labels stay the size of the card text:
+   355px for the two cards side by side in the full column, 316px for a phone. */
+.ev-s1__plot {
+  padding: 0 16px 10px;
+
+  svg { margin: 0 auto; }
+  .ev-fig--wide { max-width: 355px; }
+  .ev-fig--narrow { display: none; max-width: 316px; }
+}
+
+.ev-s1__answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 0 16px 12px;
+
+  b { font-size: 26px; line-height: 1.15; }
+}
+
+.ev-s1__note { font-size: 13.5px; color: var(--ev-ink-2); }
+
+.ev-s1__row {
+  display: grid;
+  grid-template-columns: 7.4em minmax(0, 1fr);
+  gap: 10px;
+  align-content: start;
+  margin: 0 16px;
+  padding: 7px 0;
+  border-top: 1px solid var(--ev-hair);
+  font-size: 14px;
+  line-height: 1.4;
+
+  &:last-child { padding-bottom: 14px; }
+  > b { font-weight: 600; }
+}
+
+.ev-s1__key { font-size: 13.5px; color: var(--ev-ink-2); }
+
+/* the narrow layout: on a phone, and where the two cards sit side by side in
+   a column narrower than the full 792px */
+@media (max-width: 600px), (min-width: 721px) and (max-width: 800px) {
+  .ev-s1__plot .ev-fig--wide { display: none; }
+  .ev-s1__plot .ev-fig--narrow { display: block; }
+}
+
+@media (max-width: 720px) {
+  .ev-s1__lanes { grid-template-columns: minmax(0, 1fr); }
+  .ev-s1__lane + .ev-s1__lane { margin-top: 14px; }
+}
+
+@media (max-width: 600px) {
+  .ev-s1__flips { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+}
+
+/* ---------- Figure: demands (four routine situations) --------------------- */
+
+/* Each card is a subgrid of three rows (head, p-value, e-value), so the two
+   cards of a row keep their p-value and e-value blocks level with each other.
+   A block is two lines: a bold verdict that reads alone, and one line under it. */
+.ev-s2__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ev-s2__card {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 12px;
+  align-content: start;
+  min-width: 0;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--ev-hair);
+  border-radius: 8px;
+}
+
+.ev-s2__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1px;
+}
+
+.ev-s2__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--ev-wash);
+
+  svg {
+    display: block;
+    width: 34px;
+    height: 34px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ev-s2__fill { fill: currentColor; }
+  .ev-s2__soft { stroke-opacity: 0.5; }
+  .ev-s2__dash { stroke-dasharray: 0.1 4; }
+}
+
+.ev-s2__title {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.ev-s2__line {
+  align-self: start;
+  padding: 1px 0 2px 12px;
+  border-left: 3px solid var(--ev-mute);
+
+  &--p { border-left-color: var(--ev-p); }
+  &--e { border-left-color: var(--ev-e); }
+}
+
+.ev-s2__verdict {
+  display: flex;
+  align-items: baseline;
+  gap: 0 10px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+/* the name of the measure, set as a run-in label of fixed width so that the
+   verdicts of a card start at the same place */
+.ev-s2__who {
+  flex: none;
+  width: 42px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ev-ink-2);
+  white-space: nowrap;
+}
+
+.ev-s2__why {
+  margin-top: 1px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ev-ink-2);
+  text-wrap: balance;
+}
+
+/* below the full column a support line would wrap in one card and not in its
+   neighbor, so the cards stack */
+@media (max-width: 820px) {
+  .ev-s2__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+
+@media (max-width: 600px) {
+  .ev-s2__verdict { display: block; }
+  .ev-s2__who { display: block; width: auto; margin-bottom: 1px; }
+}
+
+/* ---------- Figure: map (which construction, given what you know) --------- */
+
+/* The spine: one vertical rule down the left that runs from "you know more"
+   to "you know less" and ends in an arrowhead; the numbered badges sit on it.
+   The six rows form two groups, each under a label that trails a rule. */
+.ev-s3__end {
+  height: 20px;
+  padding-left: 40px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--ev-ink-2);
+
+  &--top { margin-bottom: 10px; }
+  &--bottom { margin-top: 8px; }
+}
+
+.ev-s3__rows {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -24px;
+    bottom: -22px;
+    left: 12px;
+    width: 2px;
+    border-radius: 1px;
+    background: linear-gradient(to bottom, var(--global-text-color), var(--ev-mute) 70%);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -21px;
+    left: 8px;
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--ev-mute);
+    border-bottom: 2px solid var(--ev-mute);
+    transform: rotate(45deg);
+  }
+}
+
+.ev-s3__group + .ev-s3__group { margin-top: 12px; }
+
+.ev-s3__grouplabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 40px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  &::after {
+    content: "";
+    flex: 1;
+    min-width: 12px;
+    border-top: 1px solid var(--ev-rule);
+  }
+}
+
+.ev-s3__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.ev-s3__row + .ev-s3__row::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 40px;
+  border-top: 1px solid var(--ev-hair);
+}
+
+.ev-s3__num {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--global-text-color);
+  border-radius: 50%;
+  background: var(--ev-surface);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ev-s3__know {
+  font-size: 14.5px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.ev-s3__name {
+  margin: 2px 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ev-s3__aka { font-weight: 400; color: var(--ev-ink-2); }
+
+.ev-s3__eg,
+.ev-s3__fnote {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ev-ink-2);
+}
+
+.ev-s3__formula {
+  min-width: 0;
+  padding-left: 12px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.ev-s3__math {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+
+  mjx-container { margin: 0 !important; }
+}
+
+.ev-s3__fnote { margin-top: 4px; }
+
+/* Stacked a little above the phone breakpoint: with "E =" in front, the widest
+   formula (row 4) needs 256px, more than half the column gives below 640px. */
+@media (max-width: 640px) {
+  .ev-s3__end { padding-left: 38px; }
+  .ev-s3__grouplabel { margin-left: 38px; }
+
+  .ev-s3__row {
+    grid-template-columns: 26px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: start;
+    padding: 12px 0 13px;
+  }
+
+  .ev-s3__formula { grid-column: 2; margin-top: 8px; padding-left: 0; }
+  .ev-s3__row + .ev-s3__row::after { left: 38px; }
+}
+
+/* The widest formula (row 4) is 256px wide: on a 320px screen, set the math at
+   the size of the text around it (MathJax scales it up by a tenth) so it fits. */
+@media (max-width: 340px) {
+  .ev-s3__math mjx-container { font-size: 100% !important; }
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 560" width="100%" role="img" aria-labelledby="ev-calibration-narrow-title ev-calibration-narrow-desc" class="ev-fig ev-fig--calibration ev-fig--narrow">
+<title id="ev-calibration-narrow-title">A p-value of 0.05 is worth an e-value of about 2, not 20</title>
+<desc id="ev-calibration-narrow-desc">Log-log chart of e-value against p-value, with smaller p-values to the right. A blue line shows p = 1/E, the conversion from an e-value to a p-value. An orange line shows the calibrator E = 1/(2 sqrt p), the conversion from a p-value to an e-value: it turns p = 0.05 into 2.2, p = 0.01 into 5, p = 0.005 into 7.1 and p = 0.001 into 15.8. A gray curve shows the ceiling of the whole calibrator family, which is not itself a calibrator. An arrow traces a round trip: an e-value of 20 becomes p = 0.05 on the blue line, and p = 0.05 becomes an e-value of 2.2 on the orange line.</desc>
+<defs><clipPath id="ev-calibration-narrow-clip1"><rect x="44" y="215" width="312" height="292"/></clipPath></defs>
+<text x="0" y="18" class="ev-t-title">A p-value of 0.05 is worth an e-value of about</text>
+<text x="0" y="39" class="ev-t-title">2, not 20</text>
+<text x="0" y="61" class="ev-t-sub">The two conversions between p-values and e-values, on</text>
+<text x="0" y="79" class="ev-t-sub">logarithmic scales. Arrow: an e-value of 20 becomes</text>
+<text x="0" y="97" class="ev-t-sub">p = 0.05, which converts back to an e-value of only 2.2.</text>
+<line x1="0" y1="122.5" x2="18" y2="122.5" class="ev-line ev-s-e"/>
+<text x="25" y="127" class="ev-b-key"><tspan class="ev-t-it">p</tspan> = 1/<tspan class="ev-t-it">E</tspan><tspan class="ev-b-plain">, from e-value to p-value</tspan></text>
+<line x1="0" y1="143.5" x2="18" y2="143.5" class="ev-line ev-s-mute"/>
+<text x="25" y="148" class="ev-b-key">Ceiling of all κ<tspan class="ev-t-it">p</tspan><tspan dy="-5" class="ev-b-sup">κ−1</tspan><tspan class="ev-b-plain" dy="5">, not a calibrator</tspan></text>
+<line x1="0" y1="164.5" x2="18" y2="164.5" class="ev-line ev-s-p ev-line--bold"/>
+<text x="25" y="169" class="ev-b-key">Calibrator <tspan class="ev-t-it">E</tspan> = 1/(2 √<tspan class="ev-t-it">p</tspan>)<tspan class="ev-b-plain">, from p-value to e-value</tspan></text>
+<line x1="44" y1="479.6" x2="356" y2="479.6" class="ev-grid"/>
+<text x="36" y="484.1" class="ev-t-tick" text-anchor="end">1</text>
+<line x1="44" y1="391.7" x2="356" y2="391.7" class="ev-grid"/>
+<text x="36" y="396.2" class="ev-t-tick" text-anchor="end">10</text>
+<line x1="44" y1="303.9" x2="356" y2="303.9" class="ev-grid"/>
+<text x="36" y="308.4" class="ev-t-tick" text-anchor="end">100</text>
+<line x1="44" y1="216" x2="356" y2="216" class="ev-grid"/>
+<text x="36" y="220.5" class="ev-t-tick" text-anchor="end">1,000</text>
+<line x1="44" y1="506" x2="356" y2="506" class="ev-axis"/>
+<text x="44" y="202" class="ev-t-axis" text-anchor="start">e-value (log scale)</text>
+<line x1="44" y1="506" x2="44" y2="511" class="ev-tickmark"/>
+<text x="44" y="527" class="ev-t-tick" text-anchor="middle">1</text>
+<line x1="122" y1="506" x2="122" y2="511" class="ev-tickmark"/>
+<line x1="200" y1="506" x2="200" y2="511" class="ev-tickmark"/>
+<text x="200" y="527" class="ev-t-tick" text-anchor="middle">0.01</text>
+<line x1="278" y1="506" x2="278" y2="511" class="ev-tickmark"/>
+<text x="278" y="527" class="ev-t-tick" text-anchor="middle">0.001</text>
+<line x1="356" y1="506" x2="356" y2="511" class="ev-tickmark"/>
+<text x="356" y="527" class="ev-t-tick" text-anchor="middle">0.0001</text>
+<line x1="145.5" y1="506" x2="145.5" y2="511" class="ev-tickmark"/>
+<text x="145.5" y="527" class="ev-t-tick ev-t-strong" text-anchor="middle">0.05</text>
+<text x="200" y="551" class="ev-t-axis" text-anchor="middle">p-value, smaller to the right (log scale)</text>
+<line x1="145.5" y1="448.9" x2="145.5" y2="506" class="ev-b-drop"/>
+<line x1="200" y1="418.1" x2="200" y2="506" class="ev-b-drop"/>
+<line x1="278" y1="374.2" x2="278" y2="506" class="ev-b-drop"/>
+<path d="M356 251 L285.8 320.4 L229.2 373.9 L180.5 417.1 L159 434.8 L141.5 448.2 L125.9 459.1 L112.3 467.6 L100.5 473.6 L90.8 477.3 L85 478.8 L79.1 479.5 L44 479.6" class="ev-line ev-s-mute" clip-path="url(#ev-calibration-narrow-clip1)"/>
+<path d="M356 128.1 L44 479.6" class="ev-line ev-s-e" clip-path="url(#ev-calibration-narrow-clip1)"/>
+<path d="M356 330.3 L44 506" class="ev-line ev-line--bold ev-s-p" clip-path="url(#ev-calibration-narrow-clip1)"/>
+<line x1="44" y1="365.3" x2="145.5" y2="365.3" class="ev-arrow"/>
+<line x1="145.5" y1="365.3" x2="145.5" y2="431.4" class="ev-arrow"/>
+<path d="M145.5 438.4 L142 431.4 L149 431.4 Z" class="ev-arrowhead"/>
+<text x="52" y="357.3" class="ev-t-label"><tspan class="ev-t-it">E</tspan> = 20</text>
+<text x="154.5" y="392.3" class="ev-t-label"><tspan class="ev-t-it">p</tspan> = 0.05</text>
+<circle cx="145.5" cy="365.3" r="5" class="ev-dot ev-f-e"/>
+<circle cx="145.5" cy="448.9" r="5" class="ev-dot ev-f-p"/>
+<text x="154.5" y="465.9" class="ev-t-label ev-halo">2.2</text>
+<circle cx="200" cy="418.1" r="5" class="ev-dot ev-f-p"/>
+<text x="209" y="435.1" class="ev-t-label ev-halo">5</text>
+<circle cx="278" cy="374.2" r="5" class="ev-dot ev-f-p"/>
+<text x="287" y="391.2" class="ev-t-label ev-halo">15.8</text>
+</svg>

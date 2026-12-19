@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 557" width="100%" role="img" aria-labelledby="ev-distribution-title ev-distribution-desc" class="ev-fig ev-fig--distribution ev-fig--wide">
+<title id="ev-distribution-title">An e-value stays small when the null is true and grows when it is false</title>
+<desc id="ev-distribution-desc">Two histograms on one logarithmic e-value axis from 0.01 to 10 to the power 10, one bar per tenfold range, with the same percentage scale. For a fair coin, 66 percent of outcomes give an e-value between 0.01 and 0.1 and 32 percent between 0.1 and 1, so 98 percent are below 1 and the median is 0.08; the mean is exactly 1, and only 0.08 percent of outcomes reach 20, far below the 5 percent that Markov&#x27;s inequality allows. For a coin with 60 percent heads the bars spread from 0.1 to 10 million, 75 percent of outcomes reach 20, and the median is 193.</desc>
+<defs><clipPath id="ev-distribution-clip1"><rect x="46" y="109" width="698" height="184"/></clipPath><clipPath id="ev-distribution-clip2"><rect x="234" y="291.6" width="8" height="0.4"/></clipPath><clipPath id="ev-distribution-clip3"><rect x="46" y="379" width="698" height="106"/></clipPath><clipPath id="ev-distribution-clip4"><rect x="234" y="420.2" width="8" height="63.8"/></clipPath></defs>
+<text x="0" y="18" class="ev-t-title">An e-value stays small when the null is true and grows when it is false</text>
+<text x="0" y="40" class="ev-t-sub">Exact distribution of the mixture e-value after 400 coin flips, one bar per tenfold range (binomial arithmetic, not a simulation)</text>
+<rect x="0" y="62" width="11" height="11" class="ev-bar ev-f-mute" rx="2"/>
+<text x="19" y="72" class="ev-b-panel">Fair coin: the null is true</text>
+<text x="46" y="96" class="ev-t-axis">share of outcomes (same scale in both panels)</text>
+<rect x="238" y="110" width="506" height="182" class="ev-b-zone"/>
+<line x1="46" y1="240" x2="744" y2="240" class="ev-grid"/>
+<text x="38" y="244.5" class="ev-t-tick" text-anchor="end">20%</text>
+<line x1="46" y1="188" x2="744" y2="188" class="ev-grid"/>
+<text x="38" y="192.5" class="ev-t-tick" text-anchor="end">40%</text>
+<line x1="46" y1="136" x2="744" y2="136" class="ev-grid"/>
+<text x="38" y="140.5" class="ev-t-tick" text-anchor="end">60%</text>
+<path d="M47 292 L47 124.5 Q47 121 50.5 121 L99.7 121 Q103.2 121 103.2 124.5 L103.2 292 Z" class="ev-bar ev-f-mute"/>
+<path d="M105.2 292 L105.2 211.4 Q105.2 207.9 108.7 207.9 L157.8 207.9 Q161.3 207.9 161.3 211.4 L161.3 292 Z" class="ev-bar ev-f-mute"/>
+<path d="M163.3 292 L163.3 291.1 Q163.3 287.6 166.8 287.6 L216 287.6 Q219.5 287.6 219.5 291.1 L219.5 292 Z" class="ev-bar ev-f-mute"/>
+<path d="M221.5 292 L221.5 292 Q221.5 291 222.5 291 L276.7 291 Q277.7 291 277.7 292 L277.7 292 Z" class="ev-bar ev-f-mute"/>
+<line x1="238" y1="110" x2="238" y2="292" class="ev-ref"/>
+<line x1="238" y1="110" x2="238" y2="292" class="ev-b-cut" clip-path="url(#ev-distribution-clip2)"/>
+<line x1="46" y1="292" x2="744" y2="292" class="ev-axis"/>
+<line x1="46" y1="292" x2="46" y2="297" class="ev-tickmark"/>
+<line x1="104.2" y1="292" x2="104.2" y2="297" class="ev-tickmark"/>
+<line x1="162.3" y1="292" x2="162.3" y2="297" class="ev-tickmark"/>
+<line x1="220.5" y1="292" x2="220.5" y2="297" class="ev-tickmark"/>
+<line x1="278.7" y1="292" x2="278.7" y2="297" class="ev-tickmark"/>
+<line x1="336.8" y1="292" x2="336.8" y2="297" class="ev-tickmark"/>
+<line x1="395" y1="292" x2="395" y2="297" class="ev-tickmark"/>
+<line x1="453.2" y1="292" x2="453.2" y2="297" class="ev-tickmark"/>
+<line x1="511.3" y1="292" x2="511.3" y2="297" class="ev-tickmark"/>
+<line x1="569.5" y1="292" x2="569.5" y2="297" class="ev-tickmark"/>
+<line x1="627.7" y1="292" x2="627.7" y2="297" class="ev-tickmark"/>
+<line x1="685.8" y1="292" x2="685.8" y2="297" class="ev-tickmark"/>
+<line x1="744" y1="292" x2="744" y2="297" class="ev-tickmark"/>
+<text x="247" y="129" class="ev-t-note">reject at <tspan class="ev-t-it">E</tspan> ≥ 20 (1/α for α = 0.05)</text>
+<text x="247" y="158" class="ev-t-body"><tspan class="ev-t-strong">0.08%</tspan> of outcomes reach 20</text>
+<text x="247" y="176" class="ev-t-note">Markov’s inequality allows up to 5%</text>
+<path d="M162.3 293.5 L157.8 301 L166.8 301 Z" class="ev-b-mark"/>
+<text x="171.3" y="313" class="ev-t-note">mean exactly <tspan class="ev-t-strong">1</tspan>; <tspan class="ev-t-strong">98%</tspan> of outcomes are below it</text>
+<path d="M98.5 293.5 L94 301 L103 301 Z" class="ev-b-mark"/>
+<path d="M98.5 301 L98.5 327.5 L104.5 327.5" class="ev-leader"/>
+<text x="108.5" y="332" class="ev-t-note">median <tspan class="ev-t-strong">0.08</tspan></text>
+<rect x="0" y="356" width="11" height="11" class="ev-bar ev-f-e" rx="2"/>
+<text x="19" y="366" class="ev-b-panel">Coin with 60% heads: the null is false</text>
+<rect x="238" y="380" width="506" height="104" class="ev-b-zone"/>
+<line x1="46" y1="432" x2="744" y2="432" class="ev-grid"/>
+<text x="38" y="436.5" class="ev-t-tick" text-anchor="end">20%</text>
+<line x1="46" y1="380" x2="744" y2="380" class="ev-grid"/>
+<text x="38" y="384.5" class="ev-t-tick" text-anchor="end">40%</text>
+<path d="M47 484 L47 484 Q47 483 48 483 L102.2 483 Q103.2 483 103.2 484 L103.2 484 Z" class="ev-bar ev-f-e"/>
+<path d="M105.2 484 L105.2 475.6 Q105.2 472.1 108.7 472.1 L157.8 472.1 Q161.3 472.1 161.3 475.6 L161.3 484 Z" class="ev-bar ev-f-e"/>
+<path d="M163.3 484 L163.3 449.5 Q163.3 446 166.8 446 L216 446 Q219.5 446 219.5 449.5 L219.5 484 Z" class="ev-bar ev-f-e"/>
+<path d="M221.5 484 L221.5 423.7 Q221.5 420.2 225 420.2 L274.2 420.2 Q277.7 420.2 277.7 423.7 L277.7 484 Z" class="ev-bar ev-f-e"/>
+<path d="M279.7 484 L279.7 435.4 Q279.7 431.9 283.2 431.9 L332.3 431.9 Q335.8 431.9 335.8 435.4 L335.8 484 Z" class="ev-bar ev-f-e"/>
+<path d="M337.8 484 L337.8 443.7 Q337.8 440.2 341.3 440.2 L390.5 440.2 Q394 440.2 394 443.7 L394 484 Z" class="ev-bar ev-f-e"/>
+<path d="M396 484 L396 459 Q396 455.5 399.5 455.5 L448.7 455.5 Q452.2 455.5 452.2 459 L452.2 484 Z" class="ev-bar ev-f-e"/>
+<path d="M454.2 484 L454.2 475.2 Q454.2 471.7 457.7 471.7 L506.8 471.7 Q510.3 471.7 510.3 475.2 L510.3 484 Z" class="ev-bar ev-f-e"/>
+<path d="M512.3 484 L512.3 481.6 Q512.3 478.1 515.8 478.1 L565 478.1 Q568.5 478.1 568.5 481.6 L568.5 484 Z" class="ev-bar ev-f-e"/>
+<path d="M570.5 484 L570.5 484 Q570.5 482 572.5 482 L624.7 482 Q626.7 482 626.7 484 L626.7 484 Z" class="ev-bar ev-f-e"/>
+<path d="M628.7 484 L628.7 484 Q628.7 483 629.7 483 L683.8 483 Q684.8 483 684.8 484 L684.8 484 Z" class="ev-bar ev-f-e"/>
+<path d="M686.8 484 L686.8 484 Q686.8 483 687.8 483 L742 483 Q743 483 743 484 L743 484 Z" class="ev-bar ev-f-e"/>
+<line x1="238" y1="380" x2="238" y2="484" class="ev-ref"/>
+<line x1="238" y1="380" x2="238" y2="484" class="ev-b-cut" clip-path="url(#ev-distribution-clip4)"/>
+<line x1="46" y1="484" x2="744" y2="484" class="ev-axis"/>
+<line x1="46" y1="484" x2="46" y2="489" class="ev-tickmark"/>
+<line x1="104.2" y1="484" x2="104.2" y2="489" class="ev-tickmark"/>
+<line x1="162.3" y1="484" x2="162.3" y2="489" class="ev-tickmark"/>
+<line x1="220.5" y1="484" x2="220.5" y2="489" class="ev-tickmark"/>
+<line x1="278.7" y1="484" x2="278.7" y2="489" class="ev-tickmark"/>
+<line x1="336.8" y1="484" x2="336.8" y2="489" class="ev-tickmark"/>
+<line x1="395" y1="484" x2="395" y2="489" class="ev-tickmark"/>
+<line x1="453.2" y1="484" x2="453.2" y2="489" class="ev-tickmark"/>
+<line x1="511.3" y1="484" x2="511.3" y2="489" class="ev-tickmark"/>
+<line x1="569.5" y1="484" x2="569.5" y2="489" class="ev-tickmark"/>
+<line x1="627.7" y1="484" x2="627.7" y2="489" class="ev-tickmark"/>
+<line x1="685.8" y1="484" x2="685.8" y2="489" class="ev-tickmark"/>
+<line x1="744" y1="484" x2="744" y2="489" class="ev-tickmark"/>
+<text x="247" y="399" class="ev-t-body"><tspan class="ev-t-strong">75%</tspan> of outcomes reach 20</text>
+<text x="46" y="505" class="ev-t-tick" text-anchor="middle">0.01</text>
+<text x="104.2" y="505" class="ev-t-tick" text-anchor="middle">0.1</text>
+<text x="162.3" y="505" class="ev-t-tick" text-anchor="middle">1</text>
+<text x="220.5" y="505" class="ev-t-tick" text-anchor="middle">10</text>
+<text x="278.7" y="505" class="ev-t-tick" text-anchor="middle">100</text>
+<text x="336.8" y="505" class="ev-t-tick" text-anchor="middle">10<tspan dy="-5.5" class="ev-b-sup">3</tspan></text>
+<text x="395" y="505" class="ev-t-tick" text-anchor="middle">10<tspan dy="-5.5" class="ev-b-sup">4</tspan></text>
+<text x="453.2" y="505" class="ev-t-tick" text-anchor="middle">10<tspan dy="-5.5" class="ev-b-sup">5</tspan></text>
+<text x="511.3" y="505" class="ev-t-tick" text-anchor="middle">10<tspan dy="-5.5" class="ev-b-sup">6</tspan></text>
+<text x="569.5" y="505" class="ev-t-tick" text-anchor="middle">10<tspan dy="-5.5" class="ev-b-sup">7</tspan></text>
+<text x="627.7" y="505" class="ev-t-tick" text-anchor="middle">10<tspan dy="-5.5" class="ev-b-sup">8</tspan></text>
+<text x="685.8" y="505" class="ev-t-tick" text-anchor="middle">10<tspan dy="-5.5" class="ev-b-sup">9</tspan></text>
+<text x="744" y="505" class="ev-t-tick" text-anchor="middle">10<tspan dy="-5.5" class="ev-b-sup">10</tspan></text>
+<path d="M295.3 485.5 L290.8 493 L299.8 493 Z" class="ev-b-mark"/>
+<path d="M295.3 493 L295.3 519.5 L301.3 519.5" class="ev-leader"/>
+<text x="305.3" y="524" class="ev-t-note">median <tspan class="ev-t-strong">193</tspan></text>
+<text x="395" y="548" class="ev-t-axis" text-anchor="middle">e-value <tspan class="ev-t-it">E</tspan> after 400 flips (log scale)</text>
+</svg>

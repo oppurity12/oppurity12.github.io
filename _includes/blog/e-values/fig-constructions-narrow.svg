@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 922" width="100%" role="img" aria-labelledby="ev-constructions-narrow-title ev-constructions-narrow-desc" class="ev-fig ev-fig--constructions ev-fig--narrow">
+<title id="ev-constructions-narrow-title">A wrong guess sinks a likelihood ratio; a mixture grows without guessing</title>
+<desc id="ev-constructions-narrow-desc">Two line charts of the typical e-value against the number of coin flips so far, up to 600, on one logarithmic scale. First panel: a likelihood ratio that guesses 60 percent heads, the truth, grows steadily past 20, while guesses of 80 percent and 40 percent collapse towards zero. Second panel: the mixture, which needs no guess, grows almost as fast as the right guess; a calibrated p-value grows more slowly and is valid at one pre-planned sample size only.</desc>
+<defs><clipPath id="ev-constructions-narrow-clip1"><rect x="44" y="150" width="324" height="252"/></clipPath><clipPath id="ev-constructions-narrow-clip2"><rect x="44" y="617" width="324" height="252"/></clipPath></defs>
+<text x="0" y="18" class="ev-t-title">A wrong guess sinks a likelihood ratio; a</text>
+<text x="0" y="39" class="ev-t-title">mixture grows without guessing</text>
+<text x="0" y="61" class="ev-t-sub">Typical e-value (geometric mean of 4,000 simulated runs)</text>
+<text x="0" y="79" class="ev-t-sub">after each flip of a coin that lands heads 60% of the time</text>
+<text x="0" y="113" class="ev-b-panel">A likelihood ratio is only as good as its guess</text>
+<text x="44" y="137" class="ev-t-axis" text-anchor="start">typical e-value (log scale)</text>
+<line x1="44" y1="401" x2="368" y2="401" class="ev-grid"/>
+<text x="36" y="405.5" class="ev-t-tick" text-anchor="end">10<tspan dy="-5.5" class="ev-b-sup">−4</tspan></text>
+<line x1="44" y1="351" x2="368" y2="351" class="ev-grid"/>
+<text x="36" y="355.5" class="ev-t-tick" text-anchor="end">0.01</text>
+<text x="36" y="305.5" class="ev-t-tick" text-anchor="end">1</text>
+<line x1="44" y1="251" x2="368" y2="251" class="ev-grid"/>
+<text x="36" y="255.5" class="ev-t-tick" text-anchor="end">100</text>
+<line x1="44" y1="201" x2="368" y2="201" class="ev-grid"/>
+<text x="36" y="205.5" class="ev-t-tick" text-anchor="end">10<tspan dy="-5.5" class="ev-b-sup">4</tspan></text>
+<line x1="44" y1="151" x2="368" y2="151" class="ev-grid"/>
+<text x="36" y="155.5" class="ev-t-tick" text-anchor="end">10<tspan dy="-5.5" class="ev-b-sup">6</tspan></text>
+<line x1="44" y1="301" x2="368" y2="301" class="ev-axis"/>
+<line x1="44" y1="268.5" x2="368" y2="268.5" class="ev-ref"/>
+<line x1="44" y1="401" x2="44" y2="406" class="ev-tickmark"/>
+<text x="44" y="422" class="ev-t-tick" text-anchor="middle">0</text>
+<line x1="152" y1="401" x2="152" y2="406" class="ev-tickmark"/>
+<text x="152" y="422" class="ev-t-tick" text-anchor="middle">200</text>
+<line x1="260" y1="401" x2="260" y2="406" class="ev-tickmark"/>
+<text x="260" y="422" class="ev-t-tick" text-anchor="middle">400</text>
+<line x1="368" y1="401" x2="368" y2="406" class="ev-tickmark"/>
+<text x="368" y="422" class="ev-t-tick" text-anchor="middle">600</text>
+<text x="206" y="446" class="ev-t-axis" text-anchor="middle">flips so far</text>
+<path d="M44.5 301.9 L108.3 411.4" class="ev-line ev-s-mute" clip-path="url(#ev-constructions-narrow-clip1)"/>
+<path d="M44.5 301.7 L134.2 411.2" class="ev-line ev-s-mute ev-b-dashed" clip-path="url(#ev-constructions-narrow-clip1)"/>
+<path d="M44.5 300.8 L152.5 257.7 L238.4 221.6 L258.9 213.9 L318.9 188.8 L356.1 174.8 L368 169.7" class="ev-line ev-line--bold ev-s-alt" clip-path="url(#ev-constructions-narrow-clip1)"/>
+<text x="364" y="261.5" class="ev-t-note" text-anchor="end">reject at <tspan class="ev-t-it">E</tspan> ≥ 20</text>
+<line x1="56" y1="164.5" x2="76" y2="164.5" class="ev-line ev-line--bold ev-s-alt"/>
+<text x="83" y="169" class="ev-t-label">Guess 60% heads: exactly right</text>
+<text x="83" y="186" class="ev-t-note">rises to 10<tspan dy="-5.5" class="ev-b-sup">5</tspan><tspan dy="5.5"> by flip 600</tspan></text>
+<line x1="140.1" y1="316.5" x2="160.1" y2="316.5" class="ev-line ev-s-mute"/>
+<text x="167.1" y="321" class="ev-t-label">Guess 80%: overconfident</text>
+<text x="167.1" y="338" class="ev-t-note">falls to 10<tspan dy="-5.5" class="ev-b-sup">−22</tspan><tspan dy="5.5"> by flip 600</tspan></text>
+<line x1="140.1" y1="366.5" x2="160.1" y2="366.5" class="ev-line ev-s-mute ev-b-dashed"/>
+<text x="167.1" y="371" class="ev-t-label">Guess 40%: wrong side</text>
+<text x="167.1" y="388" class="ev-t-note">falls to 10<tspan dy="-5.5" class="ev-b-sup">−16</tspan><tspan dy="5.5"> by flip 600</tspan></text>
+<line x1="0" y1="471" x2="380" y2="471" class="ev-grid"/>
+<text x="0" y="501" class="ev-b-panel">No guess needed</text>
+<line x1="0" y1="522.5" x2="18" y2="522.5" class="ev-line ev-s-alt ev-b-thin"/>
+<text x="25" y="527" class="ev-b-key">Likelihood ratio, right guess<tspan class="ev-b-plain">: for reference</tspan></text>
+<line x1="0" y1="543.5" x2="18" y2="543.5" class="ev-line ev-s-e ev-line--bold"/>
+<text x="25" y="548" class="ev-b-key">Mixture = plug-in<tspan class="ev-b-plain">: no guess, valid at every <tspan class="ev-t-it">n</tspan></tspan></text>
+<line x1="0" y1="564.5" x2="18" y2="564.5" class="ev-line ev-s-p"/>
+<text x="25" y="569" class="ev-b-key">Calibrated p-value<tspan class="ev-b-plain">: one pre-planned <tspan class="ev-t-it">n</tspan> only</tspan></text>
+<text x="44" y="604" class="ev-t-axis" text-anchor="start">typical e-value (log scale)</text>
+<line x1="44" y1="868" x2="368" y2="868" class="ev-grid"/>
+<text x="36" y="872.5" class="ev-t-tick" text-anchor="end">10<tspan dy="-5.5" class="ev-b-sup">−4</tspan></text>
+<line x1="44" y1="818" x2="368" y2="818" class="ev-grid"/>
+<text x="36" y="822.5" class="ev-t-tick" text-anchor="end">0.01</text>
+<text x="36" y="772.5" class="ev-t-tick" text-anchor="end">1</text>
+<line x1="44" y1="718" x2="368" y2="718" class="ev-grid"/>
+<text x="36" y="722.5" class="ev-t-tick" text-anchor="end">100</text>
+<line x1="44" y1="668" x2="368" y2="668" class="ev-grid"/>
+<text x="36" y="672.5" class="ev-t-tick" text-anchor="end">10<tspan dy="-5.5" class="ev-b-sup">4</tspan></text>
+<line x1="44" y1="618" x2="368" y2="618" class="ev-grid"/>
+<text x="36" y="622.5" class="ev-t-tick" text-anchor="end">10<tspan dy="-5.5" class="ev-b-sup">6</tspan></text>
+<line x1="44" y1="768" x2="368" y2="768" class="ev-axis"/>
+<line x1="44" y1="735.5" x2="368" y2="735.5" class="ev-ref"/>
+<line x1="44" y1="868" x2="44" y2="873" class="ev-tickmark"/>
+<text x="44" y="889" class="ev-t-tick" text-anchor="middle">0</text>
+<line x1="152" y1="868" x2="152" y2="873" class="ev-tickmark"/>
+<text x="152" y="889" class="ev-t-tick" text-anchor="middle">200</text>
+<line x1="260" y1="868" x2="260" y2="873" class="ev-tickmark"/>
+<text x="260" y="889" class="ev-t-tick" text-anchor="middle">400</text>
+<line x1="368" y1="868" x2="368" y2="873" class="ev-tickmark"/>
+<text x="368" y="889" class="ev-t-tick" text-anchor="middle">600</text>
+<text x="206" y="913" class="ev-t-axis" text-anchor="middle">flips so far</text>
+<path d="M44.5 767.8 L152.5 724.7 L238.4 688.6 L258.9 680.9 L318.9 655.8 L356.1 641.8 L368 636.7" class="ev-line ev-s-alt ev-b-thin" clip-path="url(#ev-constructions-narrow-clip2)"/>
+<path d="M44.5 769.3 L45.1 770.3 L45.6 769.6 L47.2 769.6 L56.4 766.8 L94.2 757.4 L238.4 724.8 L368 697.7" class="ev-line ev-s-p" clip-path="url(#ev-constructions-narrow-clip2)"/>
+<path d="M44.5 768 L47.8 771.1 L51 772.4 L55.3 773 L60.7 772.7 L68.8 771.6 L78.6 769.5 L112.6 759.6 L152.5 746 L181.7 735.2 L238.4 712.9 L258.4 706 L318.9 682 L349.1 671.2 L368 663.8" class="ev-line ev-line--bold ev-s-e" clip-path="url(#ev-constructions-narrow-clip2)"/>
+<text x="50" y="728.5" class="ev-t-note">reject at <tspan class="ev-t-it">E</tspan> ≥ 20</text>
+</svg>

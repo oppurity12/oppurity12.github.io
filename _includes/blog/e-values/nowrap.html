@@ -1,0 +1,63 @@
+<script>
+(function () {
+  /* Typographic touch-ups that plain HTML cannot express: keep "e-value", "p < 0.05" and "math," on one line. */
+  var root = document.querySelector(".post__content");
+  if (!root) { return; }
+  var skip = "svg, script, style, pre, code, mjx-container, .ev-nw, .post-nw";
+  var term = /\b[epzs]-(?:values?|process(?:es)?|variables?|tests?|BH)\b/gi;
+  function wrap(nodes) {
+    var s = document.createElement("span");
+    s.className = "post-nw";
+    nodes[0].parentNode.insertBefore(s, nodes[0]);
+    nodes.forEach(function (n) { s.appendChild(n); });
+  }
+  function terms() {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [], n;
+    while ((n = walker.nextNode())) {
+      if (n.parentElement && !n.parentElement.closest(skip) && n.nodeValue.search(term) >= 0) { list.push(n); }
+    }
+    list.forEach(function (node) {
+      var text = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m, s;
+      term.lastIndex = 0;
+      while ((m = term.exec(text))) {
+        frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        s = document.createElement("span");
+        s.className = "post-nw";
+        s.textContent = m[0];
+        frag.appendChild(s);
+        last = m.index + m[0].length;
+      }
+      frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  function relations() {
+    root.querySelectorAll("em, i").forEach(function (e) {
+      var t = e.nextSibling, m;
+      if (e.closest(skip) || !t || t.nodeType !== 3 || e.textContent.length > 2) { return; }
+      m = /^\s*[<>=\u2264\u2265]\s*[\d.,]*\d%?/.exec(t.nodeValue);
+      if (!m) { return; }
+      t.splitText(m[0].length);
+      wrap([e, t]);
+    });
+  }
+  function mathPunctuation() {
+    root.querySelectorAll("mjx-container:not([display='true'])").forEach(function (c) {
+      var t = c.nextSibling, m;
+      if (!t || t.nodeType !== 3 || c.closest("svg")) { return; }
+      m = /^[,.;:!?)\u2019\u201d]+/.exec(t.nodeValue);
+      if (!m) { return; }
+      t.splitText(m[0].length);
+      wrap([c, t]);
+    });
+  }
+  function run() {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () { terms(); relations(); mathPunctuation(); });
+    } else {
+      terms(); relations();
+    }
+  }
+  if (document.readyState === "complete") { run(); } else { window.addEventListener("load", run); }
+})();
+</script>

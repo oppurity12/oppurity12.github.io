@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Tutorial posts: page typography.
+   A tutorial post opens with the "On this page" block (.post-toc--page), and
+   every later block of the post is a sibling of it. The rules below hang off
+   that block, so they reach tutorial posts only and leave research posts as
+   they are. Keep this file ASCII-only (write glyphs as CSS escapes).
+   ========================================================================== */
+
+/* Rules and links. The theme's border color is close to white on the light
+   page and close to the text color on the dark page; the figure hairline works
+   on both. The theme's link color has a contrast of 2.6:1 on white. */
+.blog-main .post__content > .post-toc--page,
+.blog-main .post__content > .post-toc--page ~ * {
+  --global-border-color: var(--ev-hair);
+}
+
+html:not([data-theme="dark"]) .blog-main .post__content > .post-toc--page,
+html:not([data-theme="dark"]) .blog-main .post__content > .post-toc--page ~ * {
+  --global-link-color: #1b7f9c;
+  --global-link-color-hover: #125a70;
+  --global-link-color-visited: #1b7f9c;
+}
+
+.blog-main .post__content > .post-toc--page {
+  /* Headings: a clear step from section to subsection to body text. */
+  ~ h2 {
+    margin-top: 3.5rem;
+    font-size: 1.75rem;
+  }
+
+  ~ h3 {
+    margin: 2.75rem 0 0.6rem;
+    font-size: 1.375rem;
+  }
+
+  /* Footnote markers. */
+  ~ * sup a.footnote {
+    padding: 0 0.1em;
+    font-size: 1.15em;
+    font-weight: 600;
+    color: var(--global-link-color);
+    text-decoration: none;
+  }
+
+  /* Statements set apart from the prose (a theorem, a bound). */
+  ~ blockquote {
+    margin: 1.5em 0;
+    padding: 0.85em 1.15em 0.2em;
+    border-left: 3px solid var(--ev-mute);
+    border-radius: 0 6px 6px 0;
+    background: var(--ev-wash);
+  }
+
+  /* Tables: no one-word last lines in a cell. */
+  ~ table th,
+  ~ table td { text-wrap: balance; }
+
+  /* A wide figure's caption sits on the text column. */
+  ~ .post-figure--wide figcaption { max-width: 44rem; }
+
+  /* A fold's label wraps under its own text, not under the marker. */
+  ~ .post-more > summary {
+    padding-left: 1.1em;
+    text-indent: -1.1em;
+  }
+
+  /* Reference list: smaller than the prose, hanging indent, no bullets. */
+  ~ .post-refs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    line-height: 1.6;
+
+    li {
+      margin: 0 0 0.6em;
+      padding-left: 1.6em;
+      text-indent: -1.6em;
+    }
+  }
+
+  ~ .footnotes {
+    margin-top: 2.5em;
+    padding-top: 1.2em;
+    border-top: 1px solid var(--ev-hair);
+
+    /* MathJax enlarges formulas to match the x-height of the text; at note size that overshoots. */
+    mjx-container { font-size: 100% !important; }
+  }
+
+  @media (max-width: 600px) {
+    ~ h2 { margin-top: 3rem; font-size: 1.6875rem; }
+    ~ h3 { font-size: 1.375rem; }
+
+    /* Center a display equation that fits; one that does not still starts at
+       its left edge and scrolls (auto margins never go negative). */
+    ~ mjx-container[display="true"],
+    ~ * mjx-container[display="true"] {
+      display: flex;
+
+      /* MathJax writes margin 0 inline on the formula, hence !important. */
+      > mjx-math { margin-left: auto !important; margin-right: auto !important; }
+    }
+  }
+}
+
+/* Code blocks on the dark page: the theme keeps a light background there. */
+html[data-theme="dark"] .blog-main .post__content div.highlighter-rouge {
+  --global-code-background-color: var(--blog-soft-bg);
+  box-shadow: none;
+
+  &:before {
+    background-color: transparent;
+    color: var(--blog-muted);
+  }
+
+  .highlight,
+  .highlight code { color: #c9d1d9; }
+
+  .highlight {
+    .n, .p, .w, .g, .l, .x, .err, .ge, .go, .gp, .gs, .gt,
+    .ld, .na, .nl, .nn, .nx, .py, .sh { color: #c9d1d9; }
+
+    .c, .cm, .c1, .sb, .sd { color: #8b98a5; }
+    .k, .o, .kn, .kp, .ow, .cp, .cs, .gi { color: #a5c261; }
+  }
+}
+
+/* Set by the post's script on short terms that must not break ("e-value", "p < 0.05", a formula and its comma). */
+.post-nw { white-space: nowrap; }

@@ -1,0 +1,130 @@
+/* ==========================================================================
+   E-values post: shared figure tokens and SVG classes.
+   Every figure of the post (charts, schematics, the demo) draws from these,
+   so one series keeps one color and one text style across the page.
+   Keep this file ASCII-only (write glyphs as CSS escapes).
+   ========================================================================== */
+
+/* Categorical slots 1-3 of the validated chart palette (blue, orange, aqua):
+   color-blind safe as a set, on the light and on the dark page background.
+   Color follows the entity everywhere in the post:
+     --ev-e    e-value, e-process, the bettor's wealth
+     --ev-p    p-value and anything derived from one
+     --ev-alt  a third series (an oracle or reference construction)
+     --ev-mute a de-emphasized series (background runs, wrong guesses) */
+:root {
+  --ev-e: #257de0;
+  --ev-p: #f47230;
+  --ev-alt: #00b894;
+  --ev-mute: #9aa4af;
+  --ev-ink-2: #6a737d;                 /* secondary text: ticks, axis titles, notes */
+  --ev-surface: var(--global-bg-color);
+  --ev-wash: rgba(0, 0, 0, 0.035);     /* quiet panel fill */
+  --ev-hair: rgba(0, 0, 0, 0.1);       /* gridline */
+  --ev-rule: rgba(0, 0, 0, 0.32);      /* axis baseline, box outline */
+}
+
+html[data-theme="dark"] {
+  --ev-e: #338ced;
+  --ev-p: #e76624;
+  --ev-alt: #00a888;
+  --ev-mute: #6b7480;
+  --ev-ink-2: #9aa4af;
+  --ev-wash: rgba(255, 255, 255, 0.05);
+  --ev-hair: rgba(255, 255, 255, 0.12);
+  --ev-rule: rgba(255, 255, 255, 0.34);
+}
+
+/* ---------- SVG figures ----------------------------------------------------
+   Design size: viewBox 760 wide for a column figure, 960 wide for a figure
+   set with .post-figure--wide. At those widths one SVG unit is about one CSS
+   pixel on a desktop screen, so the sizes below read as pixels.
+   Text never wears a series color: identity comes from the colored mark
+   (a line key, a dot) drawn next to the label. */
+.ev-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--global-text-color);
+  font-family: inherit;
+  overflow: visible;
+
+  text { fill: currentColor; }
+
+  /* type scale */
+  .ev-t-title { font-size: 16.5px; font-weight: 700; }
+  .ev-t-sub { font-size: 13.5px; fill: var(--ev-ink-2); }
+  .ev-t-label { font-size: 14.5px; font-weight: 600; }
+  .ev-t-body { font-size: 14.5px; }
+  .ev-t-note { font-size: 13.5px; fill: var(--ev-ink-2); }
+  .ev-t-axis { font-size: 13.5px; fill: var(--ev-ink-2); }
+  .ev-t-tick { font-size: 13px; fill: var(--ev-ink-2); font-variant-numeric: tabular-nums; }
+  .ev-t-num { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ev-t-big { font-size: 26px; font-weight: 700; }
+  .ev-t-strong { font-weight: 700; fill: currentColor; }
+  .ev-t-muted { fill: var(--ev-ink-2); }
+  .ev-t-it { font-style: italic; }
+
+  /* a label that crosses data gets a halo in the page color */
+  .ev-halo { paint-order: stroke; stroke: var(--ev-surface); stroke-width: 5px; stroke-linejoin: round; }
+
+  /* chrome: solid hairline grid, one baseline, dashed reference lines */
+  .ev-grid { stroke: var(--ev-hair); stroke-width: 1; fill: none; }
+  .ev-axis { stroke: var(--ev-rule); stroke-width: 1; fill: none; }
+  .ev-tickmark { stroke: var(--ev-rule); stroke-width: 1; }
+  .ev-ref { stroke: var(--ev-ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+  .ev-leader { stroke: var(--ev-ink-2); stroke-width: 1; fill: none; }
+
+  /* data marks */
+  .ev-line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+  .ev-line--bold { stroke-width: 2.75; }
+  .ev-line--thin { stroke-width: 1; stroke-opacity: 0.32; }
+  .ev-line--dash { stroke-dasharray: 2 5; }
+  .ev-area { stroke: none; fill-opacity: 0.1; }
+  .ev-bar { stroke: none; }
+  .ev-dot { stroke: var(--ev-surface); stroke-width: 2; }
+
+  /* series color: s = stroke, f = fill */
+  .ev-s-e { stroke: var(--ev-e); }
+  .ev-s-p { stroke: var(--ev-p); }
+  .ev-s-alt { stroke: var(--ev-alt); }
+  .ev-s-mute { stroke: var(--ev-mute); }
+  .ev-s-ink { stroke: currentColor; }
+  .ev-f-e { fill: var(--ev-e); }
+  .ev-f-p { fill: var(--ev-p); }
+  .ev-f-alt { fill: var(--ev-alt); }
+  .ev-f-mute { fill: var(--ev-mute); }
+  .ev-f-ink { fill: currentColor; }
+  .ev-f-surface { fill: var(--ev-surface); }
+
+  /* schematic pieces */
+  .ev-box { fill: var(--ev-wash); stroke: var(--ev-rule); stroke-width: 1; }
+  .ev-box--plain { fill: none; }
+  .ev-box--e { fill: var(--ev-e); fill-opacity: 0.08; stroke: var(--ev-e); stroke-width: 1.5; }
+  .ev-box--p { fill: var(--ev-p); fill-opacity: 0.08; stroke: var(--ev-p); stroke-width: 1.5; }
+  .ev-arrow { fill: none; stroke: var(--ev-ink-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .ev-arrowhead { fill: var(--ev-ink-2); stroke: none; }
+}
+
+/* Charts ship as a desktop layout and a phone layout inside one figure;
+   exactly one is shown, so nothing scrolls sideways on a phone. */
+.post-figure--chart {
+  .ev-fig--narrow { display: none; }
+
+  /* Two-panel charts are drawn 960 units wide; give them that width so their type matches the column charts. */
+  @media (min-width: 900px) {
+    &.post-figure--wide { width: min(960px, calc(100vw - 4rem)); }
+  }
+
+  @media (max-width: 600px) {
+    .ev-fig--wide { display: none; }
+    .ev-fig--narrow { display: block; }
+  }
+}
+
+/* A figure that is HTML rather than SVG (cards, maps) uses the same tokens. */
+.ev-card-fig {
+  text-align: left;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}

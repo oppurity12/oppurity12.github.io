@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 414" width="100%" role="img" aria-labelledby="ev-peeking-title ev-peeking-desc" class="ev-fig ev-fig--peeking ev-fig--wide">
+<title id="ev-peeking-title">Peeking breaks the p-value’s 5% guarantee.</title>
+<desc id="ev-peeking-desc">Line chart on a logarithmic flip axis from 10 to 10,000 flips. Stopping at the first p-value below 0.05, checked after every flip, has called 29% of fair coins biased by 100 flips, 47% by 1,000 and 60% by 10,000. Checking the p-value only every 100 flips still reaches 38%. Stopping when the e-process reaches 20, checked after every flip, stays at 4%, below the promised 5%.</desc>
+<defs><clipPath id="ev-peeking-clip1"><rect x="46" y="87" width="458" height="274"/></clipPath></defs>
+<text x="0" y="18" class="ev-t-title">Peeking breaks the p-value’s 5% guarantee</text>
+<text x="0" y="38" class="ev-t-sub">Share of 20,000 simulated fair coins called biased by flip n, when the rule is checked as the flips arrive</text>
+<line x1="46" y1="276.3" x2="504" y2="276.3" class="ev-grid"/>
+<text x="36" y="280.8" class="ev-t-tick" text-anchor="end">20%</text>
+<line x1="46" y1="192.6" x2="504" y2="192.6" class="ev-grid"/>
+<text x="36" y="197.1" class="ev-t-tick" text-anchor="end">40%</text>
+<line x1="46" y1="108.9" x2="504" y2="108.9" class="ev-grid"/>
+<text x="36" y="113.4" class="ev-t-tick" text-anchor="end">60%</text>
+<text x="36" y="364.5" class="ev-t-tick" text-anchor="end">0%</text>
+<line x1="46" y1="360" x2="46" y2="365" class="ev-tickmark"/>
+<text x="46" y="381" class="ev-t-tick" text-anchor="middle">10</text>
+<line x1="198.7" y1="360" x2="198.7" y2="365" class="ev-tickmark"/>
+<text x="198.7" y="381" class="ev-t-tick" text-anchor="middle">100</text>
+<line x1="351.3" y1="360" x2="351.3" y2="365" class="ev-tickmark"/>
+<text x="351.3" y="381" class="ev-t-tick" text-anchor="middle">1,000</text>
+<line x1="504" y1="360" x2="504" y2="365" class="ev-tickmark"/>
+<text x="504" y="381" class="ev-t-tick" text-anchor="middle">10,000</text>
+<text x="46" y="74" class="ev-t-axis" text-anchor="start">fair coins called biased so far</text>
+<text x="275" y="405" class="ev-t-axis" text-anchor="middle">flips so far (log scale)</text>
+<path d="M50 339.1 L52.3 332.5 L63.4 332.5 L68.3 324.2 L72.9 324.2 L77.2 313.6 L81.2 313.6 L88.6 308 L92 308 L98.3 301 L101.2 301 L106.8 297.1 L111.9 291.2 L118.8 287.9 L123.1 283.8 L129.1 281.6 L132.7 278.4 L137.9 276.8 L144.2 271.5 L148.6 270.2 L154 266 L159 262.9 L164.8 259.9 L169.1 257.1 L175 254.3 L179.6 249.7 L184.7 248.3 L205.6 236.7 L210.8 234.1 L216.1 231.9 L221 228.9 L226 226.7 L236.5 220.6 L251.8 213.5 L282.7 197.1 L287.9 194.9 L298.1 189.2 L334.2 173.2 L349.6 165.3 L370.2 157 L375.3 154.5 L385.7 150.7 L395.9 146.4 L421.7 136.6 L437.1 131.1 L452.5 124.9 L462.8 121.4 L468 119.3 L488.6 112.7 L504 107.3 L504 339.1 L50 339.1 Z" class="ev-area ev-f-p" clip-path="url(#ev-peeking-clip1)"/>
+<line x1="46" y1="360" x2="504" y2="360" class="ev-axis"/>
+<line x1="46" y1="339.1" x2="504" y2="339.1" class="ev-ref"/>
+<path d="M198.7 337.2 L244.6 337.2 L244.6 321.6 L271.5 321.6 L271.5 310.5 L290.6 310.5 L290.6 303.3 L305.4 303.3 L305.4 295.9 L317.5 295.9 L317.5 292.3 L327.7 292.3 L327.7 286.9 L336.5 286.9 L336.5 282.3 L344.3 282.3 L344.3 278.7 L351.3 278.7 L351.3 274.4 L357.7 274.4 L357.7 271.6 L363.4 271.6 L363.4 268.3 L368.7 268.3 L368.7 265.8 L373.6 265.8 L373.6 263 L378.2 263 L378.2 260.8 L382.5 260.8 L382.5 259 L385.7 259 L390.8 255.2 L393.9 255.2 L393.9 253.3 L395.9 253.3 L401.1 249.7 L403.6 249.7 L403.6 248 L406.2 248 L421.7 240.2 L426.8 237.2 L432 235.3 L437.1 232.3 L447.4 227.3 L452.5 224.3 L457.7 222.4 L468 216.6 L478.3 212.4 L483.4 209.4 L493.7 204.9 L504 199.9" class="ev-line ev-s-p ev-a-second" clip-path="url(#ev-peeking-clip1)"/>
+<path d="M46 356.7 L52.3 356.7 L58.1 354.7 L72.9 354.7 L77.2 354 L195.3 347.9 L313.6 345.1 L504 343.2" class="ev-line ev-s-e" clip-path="url(#ev-peeking-clip1)"/>
+<path d="M46 350.3 L52.3 332.5 L63.4 332.5 L68.3 324.2 L72.9 324.2 L77.2 313.6 L81.2 313.6 L88.6 308 L92 308 L98.3 301 L101.2 301 L106.8 297.1 L111.9 291.2 L118.8 287.9 L123.1 283.8 L129.1 281.6 L132.7 278.4 L137.9 276.8 L144.2 271.5 L148.6 270.2 L159 262.9 L169.1 257.1 L175 254.3 L179.6 249.7 L184.7 248.3 L205.6 236.7 L226 226.7 L236.5 220.6 L251.8 213.5 L298.1 189.2 L334.2 173.2 L349.6 165.3 L395.9 146.4 L452.5 124.9 L504 107.3" class="ev-line ev-line--bold ev-s-p" clip-path="url(#ev-peeking-clip1)"/>
+<text x="494" y="331.1" class="ev-t-note" text-anchor="end">promised rate 5%</text>
+<circle cx="198.7" cy="240.3" r="4" class="ev-dot ev-f-p"/>
+<text x="189.7" y="232.3" class="ev-t-note ev-t-strong ev-halo" text-anchor="end">29%</text>
+<circle cx="351.3" cy="164.6" r="4" class="ev-dot ev-f-p"/>
+<text x="342.3" y="156.6" class="ev-t-note ev-t-strong ev-halo" text-anchor="end">47%</text>
+<circle cx="504" cy="107.3" r="5" class="ev-dot ev-f-p"/>
+<circle cx="504" cy="199.9" r="4" class="ev-dot ev-f-p"/>
+<circle cx="504" cy="343.2" r="5" class="ev-dot ev-f-e"/>
+<text x="547" y="112.3" class="ev-t-body ev-t-num" text-anchor="end">60%</text>
+<text x="554" y="112.3" class="ev-t-body">p-value, checked every flip</text>
+<text x="547" y="204.9" class="ev-t-body ev-t-num" text-anchor="end">38%</text>
+<text x="554" y="204.9" class="ev-t-body">p-value, checked every 100 flips</text>
+<text x="547" y="350.2" class="ev-t-body ev-t-num" text-anchor="end">4%</text>
+<text x="554" y="350.2" class="ev-t-body">e-process, checked every flip</text>
+</svg>

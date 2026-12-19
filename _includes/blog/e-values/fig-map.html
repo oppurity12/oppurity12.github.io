@@ -1,0 +1,20 @@
+<div class="ev-sfig ev-s3">
+<div class="ev-sfig__title">The construction follows from what you know</div>
+<div class="ev-sfig__sub">Six standard ways to build an e-value, ordered from the most knowledge about the data to the least.</div>
+<div class="ev-s3__end ev-s3__end--top">You know more</div>
+<div class="ev-s3__rows">
+<div class="ev-s3__group">
+<div class="ev-s3__grouplabel">Simple null, likelihoods available</div>
+<div class="ev-s3__row"><span class="ev-s3__num">1</span><div class="ev-s3__text"><div class="ev-s3__know">One alternative in mind</div><div class="ev-s3__name">Likelihood ratio</div><div class="ev-s3__eg">fair coin against a 60% coin</div></div><div class="ev-s3__formula"><div class="ev-s3__math">\( \displaystyle E = \prod_i \frac{q(X_i)}{p_0(X_i)} \)</div></div></div>
+<div class="ev-s3__row"><span class="ev-s3__num">2</span><div class="ev-s3__text"><div class="ev-s3__know">A family of alternatives, parameter unknown</div><div class="ev-s3__name">Mixture <span class="ev-s3__aka">(Bayes factor)</span></div><div class="ev-s3__eg">any bias, uniform prior over it</div></div><div class="ev-s3__formula"><div class="ev-s3__math">\( \displaystyle E = \int \prod_i \frac{p_\theta(X_i)}{p_0(X_i)}\,\pi(d\theta) \)</div></div></div>
+<div class="ev-s3__row"><span class="ev-s3__num">3</span><div class="ev-s3__text"><div class="ev-s3__know">The same family, learned as you go</div><div class="ev-s3__name">Plug-in <span class="ev-s3__aka">(predictable)</span></div><div class="ev-s3__eg">estimate the bias from past flips</div></div><div class="ev-s3__formula"><div class="ev-s3__math">\( \displaystyle E = \prod_i \frac{\hat q_{i-1}(X_i)}{p_0(X_i)} \)</div><div class="ev-s3__fnote">\( \hat q_{i-1} \) uses only the past</div></div></div>
+</div>
+<div class="ev-s3__group">
+<div class="ev-s3__grouplabel">Composite null, or no likelihood</div>
+<div class="ev-s3__row"><span class="ev-s3__num">4</span><div class="ev-s3__text"><div class="ev-s3__know">A composite null</div><div class="ev-s3__name">Universal inference <span class="ev-s3__aka">(split likelihood ratio)</span></div><div class="ev-s3__eg">is the heads rate at most 1/2?</div></div><div class="ev-s3__formula"><div class="ev-s3__math">\( \displaystyle E = \prod_{i \in D_2} \hat q_{D_1}(X_i) \,\Big/ \max_{p \in H_0} \prod_{i \in D_2} p(X_i) \)</div><div class="ev-s3__fnote">\( D_1, D_2 \): two halves of the data. Optimal counterpart: reverse information projection.</div></div></div>
+<div class="ev-s3__row"><span class="ev-s3__num">5</span><div class="ev-s3__text"><div class="ev-s3__know">No likelihood, only a constraint such as a bounded mean</div><div class="ev-s3__name">Betting</div><div class="ev-s3__eg">scores in [0,&nbsp;1], mean at most <i>&mu;</i><sub>0</sub></div></div><div class="ev-s3__formula"><div class="ev-s3__math">\( \displaystyle E = \prod_i \bigl(1 + \lambda_i (X_i - \mu_0)\bigr) \)</div><div class="ev-s3__fnote">\( \lambda_i \) is chosen before \( X_i \) is seen</div></div></div>
+<div class="ev-s3__row"><span class="ev-s3__num">6</span><div class="ev-s3__text"><div class="ev-s3__know">Only a p-value</div><div class="ev-s3__name">Calibration</div><div class="ev-s3__eg">convert a reported p-value</div></div><div class="ev-s3__formula"><div class="ev-s3__math">\( E = f(p) \), for example \( \displaystyle \frac{1}{2\sqrt{p}} \)</div></div></div>
+</div>
+</div>
+<div class="ev-s3__end ev-s3__end--bottom">You know less</div>
+</div>

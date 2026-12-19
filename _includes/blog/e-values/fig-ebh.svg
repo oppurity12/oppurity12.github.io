@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 484" width="100%" role="img" aria-labelledby="ev-ebh-title ev-ebh-desc" class="ev-fig ev-fig--ebh ev-fig--wide">
+<title id="ev-ebh-title">e-BH finds 4 of the 6 biased coins and rejects no fair coin</title>
+<desc id="ev-ebh-desc">Dot plot of 20 e-values sorted from largest to smallest on a logarithmic scale, with the dashed curve 200 divided by k that the k-th largest e-value must reach. The four largest, 23 million, 585, 399 and 93, all clear the curve and are rejected; the fifth, 7.6, falls short of the 40 it needs. All four rejected coins are biased. Two biased coins and all 14 fair coins are not rejected.</desc>
+<defs><clipPath id="ev-ebh-clip1"><rect x="52" y="119" width="694" height="312"/></clipPath></defs>
+<text x="0" y="18" class="ev-t-title">e-BH finds 4 of the 6 biased coins and rejects no fair coin</text>
+<text x="0" y="40" class="ev-t-sub">One simulated run: 20 coins, 500 flips each, 6 of them biased (60% heads). E-values sorted from largest; α = 0.1.</text>
+<circle cx="6" cy="65.5" r="6" class="ev-dot ev-f-e"/>
+<text x="18" y="70" class="ev-t-body">biased coin, rejected</text>
+<circle cx="199.6" cy="65.5" r="5" class="ev-b-hollow ev-s-e"/>
+<text x="211.6" y="70" class="ev-t-body">biased coin, not rejected</text>
+<circle cx="420.2" cy="65.5" r="5" class="ev-b-hollow ev-s-mute"/>
+<text x="432.2" y="70" class="ev-t-body">fair coin, not rejected</text>
+<rect x="58.8" y="120" width="136.1" height="310" class="ev-b-zone"/>
+<text x="126.8" y="365.6" class="ev-t-label" text-anchor="middle">rejected</text>
+<text x="126.8" y="384.6" class="ev-t-label" text-anchor="middle"><tspan class="ev-t-it">k</tspan>* = 4</text>
+<line x1="52" y1="397.6" x2="746" y2="397.6" class="ev-grid"/>
+<text x="44" y="402.1" class="ev-t-tick" text-anchor="end">0.1</text>
+<line x1="52" y1="273.6" x2="746" y2="273.6" class="ev-grid"/>
+<text x="44" y="278.1" class="ev-t-tick" text-anchor="end">10</text>
+<line x1="52" y1="211.6" x2="746" y2="211.6" class="ev-grid"/>
+<text x="44" y="216.1" class="ev-t-tick" text-anchor="end">100</text>
+<line x1="52" y1="149.6" x2="746" y2="149.6" class="ev-grid"/>
+<text x="44" y="154.1" class="ev-t-tick" text-anchor="end">1,000</text>
+<line x1="52" y1="430" x2="746" y2="430" class="ev-grid"/>
+<line x1="52" y1="335.6" x2="746" y2="335.6" class="ev-axis"/>
+<text x="44" y="340.1" class="ev-t-tick" text-anchor="end">1</text>
+<text x="52" y="102" class="ev-t-axis" text-anchor="start">e-value (log scale)</text>
+<text x="75.8" y="450" class="ev-t-tick" text-anchor="middle">1</text>
+<text x="109.8" y="450" class="ev-t-tick" text-anchor="middle">2</text>
+<text x="143.9" y="450" class="ev-t-tick" text-anchor="middle">3</text>
+<text x="177.9" y="450" class="ev-t-tick" text-anchor="middle">4</text>
+<text x="211.9" y="450" class="ev-t-tick" text-anchor="middle">5</text>
+<text x="245.9" y="450" class="ev-t-tick" text-anchor="middle">6</text>
+<text x="279.9" y="450" class="ev-t-tick" text-anchor="middle">7</text>
+<text x="314" y="450" class="ev-t-tick" text-anchor="middle">8</text>
+<text x="348" y="450" class="ev-t-tick" text-anchor="middle">9</text>
+<text x="382" y="450" class="ev-t-tick" text-anchor="middle">10</text>
+<text x="416" y="450" class="ev-t-tick" text-anchor="middle">11</text>
+<text x="450" y="450" class="ev-t-tick" text-anchor="middle">12</text>
+<text x="484" y="450" class="ev-t-tick" text-anchor="middle">13</text>
+<text x="518.1" y="450" class="ev-t-tick" text-anchor="middle">14</text>
+<text x="552.1" y="450" class="ev-t-tick" text-anchor="middle">15</text>
+<text x="586.1" y="450" class="ev-t-tick" text-anchor="middle">16</text>
+<text x="620.1" y="450" class="ev-t-tick" text-anchor="middle">17</text>
+<text x="654.1" y="450" class="ev-t-tick" text-anchor="middle">18</text>
+<text x="688.2" y="450" class="ev-t-tick" text-anchor="middle">19</text>
+<text x="722.2" y="450" class="ev-t-tick" text-anchor="middle">20</text>
+<text x="399" y="475" class="ev-t-axis" text-anchor="middle">rank <tspan class="ev-t-it">k</tspan> (largest e-value first)</text>
+<path d="M75.8 192.9 L82.6 197.8 L89.4 202 L103 208.7 L120 215.3 L140.5 221.6 L164.3 227.4 L191.5 232.8 L222.1 237.8 L256.1 242.5 L296.9 247.2 L341.2 251.5 L392.2 255.7 L446.6 259.6 L507.9 263.4 L572.5 266.9 L643.9 270.3 L722.2 273.6" class="ev-ref" clip-path="url(#ev-ebh-clip1)"/>
+<text x="744" y="247.6" class="ev-t-note" text-anchor="end">needed to reject <tspan class="ev-t-it">k</tspan> coins: <tspan class="ev-t-it">m</tspan>/(α<tspan class="ev-t-it">k</tspan>) = 200/<tspan class="ev-t-it">k</tspan></text>
+<line x1="75.8" y1="335.6" x2="75.8" y2="150" class="ev-b-stem ev-s-e"/>
+<line x1="75.8" y1="141" x2="75.8" y2="125" class="ev-b-stem ev-s-e"/>
+<line x1="70.8" y1="152.5" x2="80.8" y2="147.5" class="ev-b-stem ev-s-e"/>
+<line x1="70.8" y1="143.5" x2="80.8" y2="138.5" class="ev-b-stem ev-s-e"/>
+<circle cx="75.8" cy="120" r="6" class="ev-dot ev-f-e"/>
+<text x="88.8" y="124.5" class="ev-t-label">23 million<tspan class="ev-b-plain">, off the scale</tspan></text>
+<line x1="109.8" y1="335.6" x2="109.8" y2="169" class="ev-b-stem ev-s-e"/>
+<circle cx="109.8" cy="164" r="6" class="ev-dot ev-f-e"/>
+<line x1="143.9" y1="335.6" x2="143.9" y2="179.4" class="ev-b-stem ev-s-e"/>
+<circle cx="143.9" cy="174.4" r="6" class="ev-dot ev-f-e"/>
+<line x1="177.9" y1="335.6" x2="177.9" y2="218.5" class="ev-b-stem ev-s-e"/>
+<circle cx="177.9" cy="213.5" r="6" class="ev-dot ev-f-e"/>
+<line x1="211.9" y1="335.6" x2="211.9" y2="286.1" class="ev-b-stem ev-s-e"/>
+<circle cx="211.9" cy="281.1" r="5" class="ev-b-hollow ev-s-e"/>
+<line x1="245.9" y1="335.6" x2="245.9" y2="321.2" class="ev-b-stem ev-s-e"/>
+<circle cx="245.9" cy="316.2" r="5" class="ev-b-hollow ev-s-e"/>
+<line x1="279.9" y1="335.6" x2="279.9" y2="369.4" class="ev-b-stem ev-s-mute"/>
+<circle cx="279.9" cy="374.4" r="5" class="ev-b-hollow ev-s-mute"/>
+<line x1="314" y1="335.6" x2="314" y2="384" class="ev-b-stem ev-s-mute"/>
+<circle cx="314" cy="389" r="5" class="ev-b-hollow ev-s-mute"/>
+<line x1="348" y1="335.6" x2="348" y2="387.1" class="ev-b-stem ev-s-mute"/>
+<circle cx="348" cy="392.1" r="5" class="ev-b-hollow ev-s-mute"/>
+<line x1="382" y1="335.6" x2="382" y2="390" class="ev-b-stem ev-s-mute"/>
+<circle cx="382" cy="395" r="5" class="ev-b-hollow ev-s-mute"/>
+<line x1="416" y1="335.6" x2="416" y2="397.5" class="ev-b-stem ev-s-mute"/>
+<circle cx="416" cy="402.5" r="5" class="ev-b-hollow ev-s-mute"/>
+<line x1="450" y1="335.6" x2="450" y2="397.5" class="ev-b-stem ev-s-mute"/>
+<circle cx="450" cy="402.5" r="5" class="ev-b-hollow ev-s-mute"/>
+<line x1="484" y1="335.6" x2="484" y2="399.5" class="ev-b-stem ev-s-mute"/>
+<circle cx="484" cy="404.5" r="5" class="ev-b-hollow ev-s-mute"/>
+<line x1="518.1" y1="335.6" x2="518.1" y2="402.9" class="ev-b-stem ev-s-mute"/>
+<circle cx="518.1" cy="407.9" r="5" class="ev-b-hollow ev-s-mute"/>
+<line x1="552.1" y1="335.6" x2="552.1" y2="402.9" class="ev-b-stem ev-s-mute"/>
+<circle cx="552.1" cy="407.9" r="5" class="ev-b-hollow ev-s-mute"/>
+<line x1="586.1" y1="335.6" x2="586.1" y2="405.5" class="ev-b-stem ev-s-mute"/>
+<circle cx="586.1" cy="410.5" r="5" class="ev-b-hollow ev-s-mute"/>
+<line x1="620.1" y1="335.6" x2="620.1" y2="407.8" class="ev-b-stem ev-s-mute"/>
+<circle cx="620.1" cy="412.8" r="5" class="ev-b-hollow ev-s-mute"/>
+<line x1="654.1" y1="335.6" x2="654.1" y2="407.8" class="ev-b-stem ev-s-mute"/>
+<circle cx="654.1" cy="412.8" r="5" class="ev-b-hollow ev-s-mute"/>
+<line x1="688.2" y1="335.6" x2="688.2" y2="408.1" class="ev-b-stem ev-s-mute"/>
+<circle cx="688.2" cy="413.1" r="5" class="ev-b-hollow ev-s-mute"/>
+<line x1="722.2" y1="335.6" x2="722.2" y2="408.1" class="ev-b-stem ev-s-mute"/>
+<circle cx="722.2" cy="413.1" r="5" class="ev-b-hollow ev-s-mute"/>
+<circle cx="177.9" cy="230.2" r="3.4" class="ev-b-mark"/>
+<text x="190.9" y="206.6" class="ev-t-label">93<tspan class="ev-b-plain">: above the 50 it needs</tspan></text>
+<line x1="211.9" y1="274.1" x2="211.9" y2="240.3" class="ev-b-drop"/>
+<circle cx="211.9" cy="236.3" r="3.4" class="ev-b-mark"/>
+<text x="224.9" y="288.6" class="ev-t-label">7.6<tspan class="ev-b-plain">: below the 40 it needs</tspan></text>
+</svg>

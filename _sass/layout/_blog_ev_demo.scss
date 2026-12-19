@@ -1,0 +1,544 @@
+/* ==========================================================================
+   E-values post: the "one coin, two referees" interactive
+   (_includes/blog/e-values/demo.html).
+   Colors, type and chart marks come from _blog_ev_base.scss: the two SVG
+   panels carry the .ev-fig class, so ticks, grid, reference lines, lines and
+   dots match the static figures. This file styles only the HTML around them
+   and the few marks that exist nowhere else (crosshair, verdict flag).
+   Keep this file ASCII-only (write glyphs as CSS escapes).
+   ========================================================================== */
+
+.ev-demo {
+  --ev-demo-ink: var(--global-text-color);
+  --ev-demo-bad: var(--blog-red);
+  --ev-demo-good: var(--blog-green);
+  --ev-demo-edge: color-mix(in srgb, var(--global-text-color) 18%, transparent);
+
+  margin: 2.2em 0;
+  padding: 1.3rem 1.4rem 1.25rem;
+  border: 1px solid var(--ev-demo-edge);
+  border-radius: 10px;
+  background: var(--ev-surface);
+  color: var(--ev-demo-ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: left;
+
+  [hidden] { display: none !important; }
+
+  b { font-weight: 700; }
+}
+
+/* The post gives every paragraph a bottom margin; inside the widget spacing
+   is set per block, and these are the only paragraph margins. */
+.blog-main .post__content .ev-demo {
+  p { margin: 0; }
+  .ev-demo__lead { margin-top: 0.35rem; }
+  .ev-demo__result { margin-top: 0.7rem; }
+  .ev-demo__note { margin-top: 0.6rem; }
+}
+
+/* A short line in the series color: the same key the charts use. */
+.ev-demo__key {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 4px;
+  margin-right: 0.4em;
+  border-radius: 2px;
+  vertical-align: 0.22em;
+  transition: none;
+
+  &--p { background: var(--ev-p); }
+  &--e { background: var(--ev-e); }
+}
+
+.ev-demo__title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* "p-value" and "e-value" never break at the hyphen: the two names in the
+   intro, and the same words in the lines the script writes. */
+.ev-demo__nw { white-space: nowrap; }
+
+/* ---------- controls ---------- */
+
+.ev-demo__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.25rem;
+  margin-top: 1.1rem;
+}
+
+.ev-demo__seg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.7rem;
+}
+
+.ev-demo__seg-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ev-ink-2);
+}
+
+.ev-demo__seg-buttons {
+  display: inline-flex;
+  border: 1px solid var(--ev-rule);
+  border-radius: 8px;
+  overflow: hidden;
+
+  button {
+    min-height: 42px;
+    margin: 0;
+    padding: 0 0.85em;
+    border: 0;
+    border-left: 1px solid var(--ev-rule);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ev-demo-ink);
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  button:first-child { border-left: 0; }
+  button:hover { background: var(--ev-wash); }
+
+  button[aria-pressed="true"] {
+    background: var(--ev-demo-ink);
+    color: var(--ev-surface);
+  }
+
+  button:focus-visible { outline-offset: -3px; }
+}
+
+.ev-demo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ev-demo__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 42px;
+  margin: 0;
+  padding: 0 1em;
+  border: 1px solid var(--ev-rule);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ev-demo-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover { background: var(--ev-wash); }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+    background: transparent;
+  }
+
+  &--primary {
+    min-width: 6.6em;
+    border-color: var(--ev-demo-ink);
+    background: var(--ev-demo-ink);
+    color: var(--ev-surface);
+
+    &:hover { background: var(--ev-demo-ink); opacity: 0.86; }
+  }
+}
+
+.ev-demo__btn-ico {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+
+  .ev-demo__ico-pause { display: none; }
+}
+
+[data-icon="pause"] > .ev-demo__btn-ico {
+  .ev-demo__ico-play { display: none; }
+  .ev-demo__ico-pause { display: inline; }
+}
+
+[data-icon="none"] > .ev-demo__btn-ico { display: none; }
+
+.ev-demo button:focus-visible {
+  outline: 2px solid var(--blog-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- flip counter ---------- */
+
+.ev-demo__strip {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 1.5rem;
+  margin-top: 1.05rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--ev-hair);
+  font-size: 0.875rem;
+  color: var(--ev-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-demo__count {
+  flex: none;
+  transition: none;
+}
+
+.ev-demo__trail {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  direction: rtl;               /* when the line is cut, cut the oldest flips ... */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.2em);
+  mask-image: linear-gradient(to right, transparent, #000 2.2em);   /* ... and fade them out */
+  text-align: right;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  transition: none;
+}
+
+/* ---------- the two referees: status row + chart panel each ---------- */
+
+.ev-demo__chart {
+  position: relative;
+  margin-top: 0.55rem;
+  border-radius: 6px;
+  cursor: crosshair;
+  touch-action: pan-y;          /* a sideways drag scrubs, a vertical one scrolls */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+
+  &.is-keyboard {
+    outline: 2px solid var(--blog-accent);
+    outline-offset: 6px;
+  }
+}
+
+.ev-demo__ref {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "name verdict value";
+  align-items: center;
+  column-gap: 0.8rem;
+  min-height: 2.2rem;
+
+  &--e {
+    margin-top: 0.85rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--ev-hair);
+  }
+}
+
+.ev-demo__ref-name {
+  grid-area: name;
+  min-width: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ev-demo__ref-verdict {
+  grid-area: verdict;
+  min-width: 0;
+}
+
+.ev-demo__ref-val {
+  grid-area: value;
+  min-width: 5.5em;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: none;
+}
+
+.ev-demo__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.16em 0.7em 0.16em 0.5em;
+  border: 1px solid var(--ev-hair);
+  border-radius: 999px;
+  background: var(--ev-wash);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  transition: none;
+
+  span { transition: none; }
+
+  &[data-kind="wait"] { color: var(--ev-ink-2); font-weight: 400; }
+
+  &[data-kind="bad"] {
+    border-color: color-mix(in srgb, var(--ev-demo-bad) 55%, transparent);
+    background: color-mix(in srgb, var(--ev-demo-bad) 13%, transparent);
+  }
+
+  &[data-kind="good"] {
+    border-color: color-mix(in srgb, var(--ev-demo-good) 55%, transparent);
+    background: color-mix(in srgb, var(--ev-demo-good) 13%, transparent);
+  }
+}
+
+/* The verdict never rests on color alone: each state has its own glyph. */
+.ev-demo__ico {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  overflow: visible;
+
+  > * {
+    display: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+[data-kind="wait"] .ev-demo__ico-wait { display: inline; stroke-width: 1.5; }
+[data-kind="bad"] .ev-demo__ico-bad { display: inline; stroke: var(--ev-demo-bad); }
+[data-kind="good"] .ev-demo__ico-good { display: inline; stroke: var(--ev-demo-good); }
+[data-kind="miss"] .ev-demo__ico-miss { display: inline; }
+
+/* Heights match the SVGs the script draws, so nothing moves when it runs. */
+.ev-demo__plot {
+  margin-top: 0.3rem;
+
+  &--p { min-height: 184px; }
+  &--e { min-height: 220px; }
+}
+
+.ev-demo__svg {
+  .ev-demo__reflabel {
+    font-size: 13.5px;
+    font-weight: 600;
+    fill: var(--ev-ink-2);
+  }
+
+  .ev-demo__flag {
+    font-size: 13.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* after a referee has spoken its line goes on, but quieter: thinner, not dimmer,
+     so it keeps its color on a dark page */
+  path.ev-demo__after.ev-line { stroke-width: 1.1; }
+  path.ev-demo__after.ev-dot { fill-opacity: 0.55; }
+
+  /* the pole that carries a referee's call up to its flag */
+  .ev-demo__pole { stroke-width: 1.5; }
+
+  .ev-demo__cross {
+    stroke: var(--ev-ink-2);
+    stroke-width: 1;
+  }
+}
+
+.ev-demo__scrub {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ev-demo__tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  min-width: 9.5em;
+  padding: 0.45em 0.7em 0.5em;
+  border: 1px solid var(--ev-rule);
+  border-radius: 6px;
+  background: var(--ev-surface);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+
+  p, b, span { transition: none; }
+}
+
+.ev-demo__tip-head { font-weight: 700; }
+.ev-demo__tip-sub { color: var(--ev-ink-2); }
+
+.ev-demo__tip-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.2em;
+}
+
+/* ---------- narration ---------- */
+
+.ev-demo__result {
+  display: flex;
+  align-items: center;
+  min-height: calc(3em + 1.3rem);     /* room for the longest message (two lines), so the scoreboard below stays put */
+  padding: 0.65rem 0.9rem;
+  border-radius: 6px;
+  background: var(--ev-wash);
+  transition: none;
+}
+
+/* ---------- scoreboard ---------- */
+
+.ev-demo__tally {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ev-demo-edge);
+}
+
+.ev-demo__tally-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+
+.ev-demo__tally-title b { font-variant-numeric: tabular-nums; }
+
+.ev-demo__meters {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}
+
+.ev-demo__meter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.ev-demo__meter-name {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ev-demo__meter-val {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: none;
+}
+
+/* Rate of false alarms on a 0-100% scale, with a mark at the promised 5%.
+   The mark is ink with a halo in the page color, so it reads on the empty
+   track and on a filled bar alike. It stays inside the track at the top, so
+   it never touches the row label above, and leans 2px out at the bottom,
+   toward the "5% promised" label. */
+.ev-demo__track {
+  position: relative;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--ev-wash);
+  box-shadow: inset 0 0 0 1px var(--ev-hair);
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: -2px;
+    left: calc(5% - 1px);
+    width: 2px;
+    border-radius: 1px;
+    background: var(--ev-demo-ink);
+    box-shadow: 0 0 0 1.5px var(--ev-surface);
+  }
+}
+
+.ev-demo__fill {
+  width: 0;
+  max-width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.45s ease-out;
+
+  &--p { background: var(--ev-p); }
+  &--e { background: var(--ev-e); }
+}
+
+.ev-demo__scale {
+  position: relative;
+  height: 1.2rem;
+  margin-top: -0.3rem;
+  font-size: 0.8125rem;
+  line-height: 1.2rem;
+  color: var(--ev-ink-2);
+  white-space: nowrap;
+
+  span { position: absolute; top: 0; transition: none; }
+}
+
+.ev-demo__scale-5 { left: 5%; margin-left: -0.2em; }
+.ev-demo__scale-50 { left: 50%; transform: translateX(-50%); }
+.ev-demo__scale-100 { right: 0; }
+
+.ev-demo__note {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ev-ink-2);
+
+  &:empty { display: none; }
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 600px) {
+  .ev-demo { padding: 1.05rem 0.85rem 1rem; }
+
+  .ev-demo__seg-buttons button { padding: 0 0.8em; }
+
+  .ev-demo__ref {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name value" "verdict verdict";
+    row-gap: 0.3rem;
+  }
+
+  .ev-demo__ref-val { min-width: 0; font-size: 1.3125rem; }
+
+  .ev-demo__result { min-height: calc(6em + 1.3rem); }   /* four lines */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-demo,
+  .ev-demo * { transition: none !important; }
+}
