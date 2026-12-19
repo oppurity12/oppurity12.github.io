@@ -53,8 +53,8 @@
   var gaps = toks.map(function (t) { return Number((top - t[1]).toFixed(8)); });
   var NS = 'http://www.w3.org/2000/svg';
 
-  var W = 960, H = 430;
-  var L = 64, R = 16, T = 24, B = 92;
+  var W = 760, H = 400;
+  var L = 58, R = 12, T = 22, B = 88;
   var yMin = 0, yMax = 25;
   var plotH = H - T - B;
   var plotW = W - L - R;
@@ -87,33 +87,33 @@
   var axis = el('g', { class: 'nt-axis' });
   [0, 5, 10, 15, 20, 25].forEach(function (v) {
     axis.appendChild(el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'nt-grid' }));
-    axis.appendChild(el('text', { x: L - 10, y: y(v) + 5, 'text-anchor': 'end', 'font-size': 15 }, String(v)));
+    axis.appendChild(el('text', { x: L - 10, y: y(v) + 4.5, 'text-anchor': 'end', 'font-size': 13 }, String(v)));
   });
-  axis.appendChild(el('text', { x: 16, y: T + plotH / 2, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600, transform: 'rotate(-90 16 ' + (T + plotH / 2) + ')' }, 'logit'));
+  axis.appendChild(el('text', { x: 14, y: T + plotH / 2, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 600, transform: 'rotate(-90 14 ' + (T + plotH / 2) + ')' }, 'logit'));
   svg.appendChild(axis);
 
   var topLine = el('line', { x1: L, x2: W - R, y1: y(top), y2: y(top), class: 'nt-topline' });
   svg.appendChild(topLine);
-  var topLabel = el('text', { x: W - R, y: y(top) - 7, 'text-anchor': 'end', 'font-size': 14, class: 'nt-toplabel' }, 'top-1');
+  var topLabel = el('text', { x: W - R, y: y(top) - 7, 'text-anchor': 'end', 'font-size': 13, class: 'nt-toplabel' }, 'top-1');
   svg.appendChild(topLabel);
   var bandLabel = el('text', { x: W - R, y: 0, 'text-anchor': 'end', 'font-size': 14, class: 'nt-bandlabel' }, 'τ');
   svg.appendChild(bandLabel);
 
   var bars = toks.map(function (t, i) {
     var g = el('g', { class: 'nt-bar ' + (t[2] ? 'nt-bar--green' : 'nt-bar--red') });
-    var baseRect = el('rect', { x: x(i), width: barW, rx: 3, class: 'nt-bar__base' });
-    var deltaRect = el('rect', { x: x(i), width: barW, rx: 3, class: 'nt-bar__delta' });
-    var deltaText = el('text', { x: x(i) + barW / 2, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, class: 'nt-bar__deltatext' }, '+δ');
-    var name = el('text', { x: x(i) + barW / 2, y: H - B + 24, 'text-anchor': 'middle', 'font-size': 16, class: 'nt-bar__name' }, t[0]);
-    var prob = el('text', { x: x(i) + barW / 2, y: H - B + 48, 'text-anchor': 'middle', 'font-size': 14, class: 'nt-bar__prob' }, '');
-    var arrow = el('text', { x: x(i) + barW / 2, y: H - B + 68, 'text-anchor': 'middle', 'font-size': 14, class: 'nt-bar__prob2' }, '');
+    var baseRect = el('rect', { x: x(i), width: barW, class: 'nt-bar__base' });
+    var deltaRect = el('rect', { x: x(i), width: barW, class: 'nt-bar__delta' });
+    var deltaText = el('text', { x: x(i) + barW / 2, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, class: 'nt-bar__deltatext' }, '+δ');
+    var name = el('text', { x: x(i) + barW / 2, y: H - B + 22, 'text-anchor': 'middle', 'font-size': 15, class: 'nt-bar__name' }, t[0]);
+    var prob = el('text', { x: x(i) + barW / 2, y: H - B + 45, 'text-anchor': 'middle', 'font-size': 13, class: 'nt-bar__prob' }, '');
+    var arrow = el('text', { x: x(i) + barW / 2, y: H - B + 64, 'text-anchor': 'middle', 'font-size': 13, class: 'nt-bar__prob2' }, '');
     g.appendChild(baseRect); g.appendChild(deltaRect); g.appendChild(deltaText);
     g.appendChild(name); g.appendChild(prob); g.appendChild(arrow);
     svg.appendChild(g);
     return { g: g, baseRect: baseRect, deltaRect: deltaRect, deltaText: deltaText, prob: prob, arrow: arrow };
   });
-  svg.appendChild(el('text', { x: L - 10, y: H - B + 48, 'text-anchor': 'end', 'font-size': 13, class: 'nt-rowlabel' }, 'base'));
-  svg.appendChild(el('text', { x: L - 10, y: H - B + 68, 'text-anchor': 'end', 'font-size': 13, class: 'nt-rowlabel' }, 'teacher'));
+  svg.appendChild(el('text', { x: L - 10, y: H - B + 45, 'text-anchor': 'end', 'font-size': 12.5, class: 'nt-rowlabel' }, 'base'));
+  svg.appendChild(el('text', { x: L - 10, y: H - B + 64, 'text-anchor': 'end', 'font-size': 12.5, class: 'nt-rowlabel' }, 'teacher'));
   chart.appendChild(svg);
 
   function pct(v) { return v >= 0.1 ? (v * 100).toFixed(0) + '%' : (v * 100).toFixed(1) + '%'; }
@@ -149,7 +149,7 @@
       if (biased[i]) {
         b.deltaRect.setAttribute('y', y(logit + delta));
         b.deltaRect.setAttribute('height', y(logit) - y(logit + delta));
-        b.deltaText.setAttribute('y', (y(logit + delta) + y(logit)) / 2 + 5);
+        b.deltaText.setAttribute('y', (y(logit + delta) + y(logit)) / 2 + 4.5);
         b.deltaText.style.opacity = delta >= 1 ? 1 : 0;
       } else {
         b.deltaRect.setAttribute('height', 0);

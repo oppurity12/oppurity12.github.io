@@ -28,9 +28,9 @@ links:
     icon: fab fa-github
     url: https://github.com/ml-postech/near-tie-fingerprinting
 tldr:
-  - "**Prior utility evaluation understates quality degradation** in the fingerprint domain. On Llama-3.1-8B, benchmark accuracy changes only modestly (0.64 → 0.61), while perplexity on open-ended French generation rises **4.63 → 28.27** and an LLM-judge score falls **7.76 → 3.73**."
-  - "**We rethink watermark teachers for model fingerprinting**, where aggregating responses permits sparser signals. Our analysis shows that placement matters even at matched teacher strength, motivating **near-tie restriction**: bias only green tokens close to the base model’s top prediction."
-  - "**Near-tie improves the detection–quality trade-off**: on Llama-3.1-8B, at comparable worst-case detectability, the PPL ratio drops **6.09 → 1.04** and the judge score improves **3.52 → 7.40** (base 7.51). Improvements hold across four models and query budgets, and near-tie also improves existing watermarking schemes when combined with them."
+  - "**Prior utility evaluation understates quality degradation** in the fingerprint domain. On Llama-3.1-8B, benchmark accuracy changes only modestly (0.64 → 0.61), while perplexity on open-ended French generation rises **4.63 → 28.27** and the LLM-judge score falls **7.76 → 3.73**."
+  - "**We rethink watermark teachers for model fingerprinting**, where aggregating responses permits sparser signals. Placement matters even at matched teacher strength, motivating **near-tie restriction**: bias only green tokens close to the base model’s top prediction."
+  - "**Near-tie improves the detection–quality trade-off.** On Llama-3.1-8B at comparable worst-case detectability, the PPL ratio drops **6.09 → 1.04** and the judge score rises **3.52 → 7.40** (base 7.51). The gains hold across four models and query budgets, and carry over when near-tie is combined with existing watermarking schemes."
 bibtex: |
   @inproceedings{hwang2027fingerprinting,
     title = {Language Model Fingerprinting Requires Rethinking Watermark Teachers},
@@ -55,13 +55,13 @@ bibtex: |
 
 ## Model fingerprinting for open-weight LLMs
 
-As more capable LLMs are released with open weights, they can be deployed behind black-box APIs without honoring their licenses, raising concerns about model ownership and unauthorized use. A healthy open-weight ecosystem therefore needs reliable ownership verification that works from API responses alone. *Black-box fingerprinting* serves this purpose: it embeds a recognizable signal in the model before release so the owner can later test for it.
+As more capable LLMs are released with open weights, they can be deployed behind black-box APIs without honoring their licenses. A healthy open-weight ecosystem therefore needs ownership verification that works from API responses alone. *Black-box fingerprinting* serves this purpose: it embeds a recognizable signal in the model before release so the owner can later test for it.
 
-We focus on watermark-based fingerprinting ([Gloaguen et al., 2026](https://arxiv.org/abs/2505.16723)), which encodes the signal as a statistical pattern in responses from a secret *fingerprint domain*, such as French. Compared with backdoor fingerprints based on secret fixed trigger–response pairs, it produces more natural-looking outputs and better withstands deployment transformations, e.g., pruning, quantization, and fine-tuning.
+We focus on watermark-based fingerprinting ([Gloaguen et al., 2026](https://arxiv.org/abs/2505.16723)), which encodes the signal as a statistical pattern in responses from a secret *fingerprint domain*, such as French. Compared with backdoor fingerprints built on fixed trigger–response pairs, it produces more natural outputs and better withstands pruning, quantization, and fine-tuning.
 
 ## How watermark-based fingerprinting works
 
-Watermark-based fingerprinting builds on [KGW](https://arxiv.org/abs/2301.10226), a widely used LLM watermarking scheme. Using a secret key and the previous h tokens, KGW pseudorandomly splits the vocabulary into *green* and *red* lists. It adds δ to green-token logits, making these tokens more likely to appear.
+Watermark-based fingerprinting builds on [KGW](https://arxiv.org/abs/2301.10226), a widely used LLM watermarking scheme. Using a secret key and the previous $$h$$ tokens, KGW pseudorandomly splits the vocabulary into *green* and *red* lists and adds $$\delta$$ to green-token logits, making green tokens more likely.
 
 For a response $$x$$ with $$L$$ tokens, the detector compares the observed green count $$N_G(x)$$ with the null expectation $$\gamma L$$, where $$\gamma$$ is the green-list fraction:
 
@@ -71,14 +71,14 @@ $$
 
 A one-sided test declares the text watermarked when $$z(x) > \rho$$.
 
-For open-weight models, the owner cannot enforce this decoding rule after release. Fingerprinting therefore distills the KGW-biased teacher’s distribution into the model’s weights using data from a secret semantic domain (e.g., French), enabling the signal under ordinary decoding.
+With open weights, the owner cannot enforce this decoding rule after release. Fingerprinting therefore distills the KGW-biased teacher into the model’s weights on data from the fingerprint domain, so the signal appears under ordinary decoding.
 
-To verify model ownership, the owner queries a suspect model with prompts from this domain and aggregates its responses. The same test is applied after deduplicating context–token pairs, with green-list membership checked in each token’s original context.
+To verify ownership, the owner queries a suspect model with prompts from this domain and aggregates its responses. The same test is applied after deduplicating context–token pairs, with green-list membership checked in each token’s original context.
 
 <details class="post-more" markdown="1">
 <summary>Detection threshold and deployment changes</summary>
 
-Our experiments use h = 1 and γ = 0.25. The detection threshold ρ = 4 corresponds to a nominal one-sided false-positive rate of approximately 3 × 10⁻⁵. We also test changes to sampling, system prompts, and model weights (quantization, pruning, and fine-tuning). The *worst-case z-score* is the lowest mean score across these transformations, with each mean computed over five seeds.
+Our experiments use $$h = 1$$ and $$\gamma = 0.25$$. The detection threshold $$\rho = 4$$ corresponds to a nominal one-sided false-positive rate of approximately $$3 \times 10^{-5}$$. We also test changes to sampling, system prompts, and model weights (quantization, pruning, and fine-tuning). The *worst-case z-score* is the lowest mean score across these transformations, with each mean computed over five seeds.
 
 </details>
 
@@ -94,42 +94,44 @@ Our experiments use h = 1 and γ = 0.25. The detection threshold ρ = 4 correspo
 
 Legitimate users also rely on the model within its fingerprint domain, so fingerprinting should preserve generation quality there. The prior evaluation reports accuracy on the French Benchmark and a metric labeled “PPL” that is actually mean token entropy. These metrics understate the degradation we observe in open-ended generation.
 
-We reproduce the Llama-3.1-8B-Instruct setting (KGW, δ = 4) on 500 WritingPrompts prompts translated into French. Qwen-2.5-32B measures perplexity as an external reference model, and GPT-5 scores grammar, fluency, and coherence on a 1–10 scale. Figure 3 reports absolute perplexity; subsequent results use the ratio to the base model’s perplexity.
+We reproduce the Llama-3.1-8B-Instruct setting (KGW, $$\delta = 4$$) on 500 WritingPrompts prompts translated into French. An external reference model, Qwen-2.5-32B, measures perplexity, and GPT-5 scores grammar, fluency, and coherence on a 1–10 scale. Figure 3 reports absolute perplexity; later results use its ratio to the base model’s.
 
-<figure class="post-figure">
-  {% include blog/near-tie-fingerprinting/fig-metrics.html %}
+<figure class="post-figure post-figure--svg">
+  <div class="post-figure__scroll" tabindex="0" role="group" aria-label="Scrollable figure">
+  {% include blog/near-tie-fingerprinting/fig-metrics.svg %}
+  </div>
   <figcaption><b>Figure 3.</b> Utility re-evaluation. A 3-point drop in benchmark accuracy accompanies a much larger increase in reference-model perplexity and a decline in judged French generation quality.</figcaption>
 </figure>
 
-**Reducing the bias improves quality at the expense of detectability.** On Llama-3.1-8B, δ = 2 still yields a PPL ratio of 2.16, while δ = 1 falls below the worst-case detection threshold. Lowering δ alone does not recover near-base quality with reliable detection in this sweep.
+**Reducing the bias improves quality at the expense of detectability.** On Llama-3.1-8B, $$\delta = 2$$ still yields a PPL ratio of 2.16, while $$\delta = 1$$ falls below the worst-case detection threshold. Lowering $$\delta$$ alone does not recover near-base quality with reliable detection in this sweep.
 
 <figure class="post-figure post-figure--narrow">
   <a href="/images/blog/near-tie-fingerprinting/delta-sweep.png" aria-label="Open the bias sweep at full resolution"><img src="/images/blog/near-tie-fingerprinting/delta-sweep.png" alt="KGW bias sweep on Llama-3.1-8B: delta 2 improves quality over delta 4, delta 1 falls below the detection threshold" loading="lazy"></a>
-  <figcaption><b>Figure 4.</b> Sweeping the KGW bias δ on Llama-3.1-8B. x: PPL ratio (lower is better); y: worst-case z-score (higher is better).</figcaption>
+  <figcaption><b>Figure 4.</b> Sweeping the KGW bias \(\delta\) on Llama-3.1-8B. x: PPL ratio (lower is better); y: worst-case z-score (higher is better).</figcaption>
 </figure>
 
 ## Rethinking watermark teachers
 {: #fingerprint-verification-allows-sparser-signals }
 
-Prior work uses a decoding-time text watermark as the distillation teacher.
+Prior work uses a decoding-time text watermark as the distillation teacher. Text watermarks, however, are designed to remain detectable from a single output, even a short or modified one.
 
 ### Aggregation reduces the signal needed per response
 
-Text watermarks are typically designed to remain detectable from an individual output, even when it is short or has been modified. In contrast, model fingerprinting allows aggregating evidence across responses, so each response can carry a weaker signal.
+Fingerprint verification aggregates evidence across responses. At a fixed green rate, the z-score grows with the square root of the number of tokens scored, so each response can carry a weaker signal.
 
 <figure class="post-figure post-figure--svg">
   <div class="post-figure__scroll" tabindex="0" role="group" aria-label="Scrollable figure">
   {% include blog/near-tie-fingerprinting/fig-regimes.svg %}
   </div>
-  <figcaption><b>Figure 5.</b> Text watermark detection typically relies on an individual output. Fingerprint verification aggregates evidence across responses within the query budget, making sparser teacher signals viable.</figcaption>
+  <figcaption><b>Figure 5.</b> Text watermark detection relies on a single output. Fingerprint verification aggregates evidence across responses within the query budget, so a sparser teacher signal suffices.</figcaption>
 </figure>
 
 ### Where should the sparse signal be placed?
 {: #placement-matters-even-at-matched-teacher-strength }
 
-We favor green tokens that the base model already considers plausible. We analyze this choice through token surprisal: less probable tokens have higher surprisal.
+Simply lowering the bias is not the answer: in Figure 4, a smaller $$\delta$$ loses detectability before quality returns to the base level. What matters is where the bias goes. We favor green tokens that the base model already finds plausible, and analyze this choice through token surprisal: less probable tokens have higher surprisal.
 
-To separate placement from teacher strength, we fix the base distribution and bias δ and compare green subsets with equal base probability mass. The resulting teachers have identical green-token probability and KL divergence from the base model. Yet the subset with lower average surprisal produces a smaller shift in expected base-model surprisal (Proposition 5.1).
+To separate placement from teacher strength, we fix the base distribution and bias $$\delta$$ and compare green subsets with equal base probability mass. The resulting teachers have identical green-token probability and KL divergence from the base model. Yet the subset with lower average surprisal produces a smaller shift in expected base-model surprisal (Proposition 5.1).
 
 <details class="post-more" markdown="1">
 <summary>Proposition 5.1: conditions and equations</summary>
@@ -185,7 +187,7 @@ This motivates **near-tie restriction**: biasing only green tokens close to the 
   <div class="post-figure__scroll" tabindex="0" role="group" aria-label="Scrollable figure">
   {% include blog/near-tie-fingerprinting/fig-placement.svg %}
   </div>
-  <figcaption><b>Figure 6.</b> Toy decoding step (δ = log 3). Both teachers boost green tokens holding 33% of the base probability, so green-token probability and KL match; only the plausibility of the boosted tokens differs.</figcaption>
+  <figcaption><b>Figure 6.</b> Toy decoding step (\(\delta = \log 3\)). Both teachers bias green tokens holding 33% of the base probability, so green-token probability and KL match; only the plausibility of the biased tokens differs.</figcaption>
 </figure>
 
 ## Near-tie restriction
@@ -199,45 +201,38 @@ $$
 r_t(v) - r_t(v_t^\star) = \ell_t(v_t^\star) - \ell_t(v).
 $$
 
-The teacher applies the bias only to green tokens whose gap is below τ:
+The teacher applies the bias only to green tokens whose gap is below $$\tau$$:
 
 $$
 S_t^{\mathrm{NT}}(\tau) = \{v \in G_t : \ell_t(v_t^\star) - \ell_t(v) < \tau\}.
 $$
 
-Applying this restriction to KGW gives **KGW-NT**. We set τ to the q-th percentile of top-1–top-2 logit gaps on the fingerprint training data. Smaller q gives a sparser teacher, and τ → ∞ recovers KGW.
+Applying this restriction to KGW gives **KGW-NT**. We set $$\tau$$ to the $$q$$-th percentile of top-1–top-2 logit gaps on the fingerprint training data. Smaller $$q$$ gives a sparser teacher, and $$\tau \to \infty$$ recovers KGW.
 
 {% include blog/near-tie-fingerprinting/demo.html %}
 
 After distillation, near-tie also yields lower PPL ratios than random green subsets matched in base probability at every position:
 
-| Calibration percentile q | Random placement: PPL ratio ↓ | Near-tie: PPL ratio ↓ |
+| Calibration percentile $$q$$ | Random placement: PPL ratio ↓ | Near-tie: PPL ratio ↓ |
 |:--|:--:|:--:|
 | 30 | 1.11 ± 0.04 | **1.02** |
 | 50 | 1.25 ± 0.02 | **1.04** |
 
-Llama-3.1-8B, δ = 4; three random placements per setting.
+Llama-3.1-8B, $$\delta = 4$$; three random placements per setting.
 {: .nt-source-note}
 
-**The detector selects positions using the base model.** The owner re-scores each response using their own model, keeps positions whose top-1–top-2 gap is below τ, and computes the green-token z-score after deduplication. Selection does not use the secret key or green list, preserving the null green-token rate γ. We use the same detection threshold.
-
-<details class="post-more" markdown="1">
-<summary>Tokens vs. positions in the detector</summary>
-
-Teacher bias and detector selection are distinct: a green top-1 token receives the bias even when the runner-up lies outside τ, but the detector excludes such positions because selecting them by the top-1 token’s color would depend on the secret key. Position selection and the removal of repeated token pairs are both key-independent, which preserves the null rate; Appendix D of the paper analyzes the null variance and reports an empirical calibration check.
-
-</details>
+**The detector selects positions using the base model.** The owner re-scores each response with their own model, keeps positions whose top-1–top-2 gap is below $$\tau$$, and computes the green-token z-score after deduplication. Selection uses neither the secret key nor the green list, so the null green-token rate $$\gamma$$ and the detection threshold stay the same.
 
 <figure class="post-figure post-figure--medium">
   <a href="/images/blog/near-tie-fingerprinting/token-budget.png" aria-label="Open the token-budget plot at full resolution"><img src="/images/blog/near-tie-fingerprinting/token-budget.png" alt="The q = 10 and q = 30 near-tie curves are below z = 4 at 256 scored tokens and cross it at larger token budgets" loading="lazy"></a>
-  <figcaption><b>Figure 7.</b> Detection evidence vs. number of scored tokens on Llama-3.1-8B. At 256 scored tokens, the q = 10 and q = 30 near-tie configurations fall below z = 4; both cross the threshold as more tokens are scored.</figcaption>
+  <figcaption><b>Figure 7.</b> Detection evidence vs. number of scored tokens on Llama-3.1-8B. At 256 scored tokens, the \(q = 10\) and \(q = 30\) near-tie configurations fall below \(z = 4\); both cross the threshold as more tokens are scored.</figcaption>
 </figure>
 
 ## Results
 
 <div class="post-callout post-setup" markdown="1">
 - **Models.** Llama-3.2-3B, Qwen-2.5-3B, Llama-3.1-8B, Gemma-2-9B (instruct); the original French setup. Verification uses 1,000 French Alpaca queries with responses capped at 200 tokens.
-- **Baselines.** KGW · SWEET (bias only at high-entropy positions) · MorphMark (adaptive bias strength) · **KGW-TK** (bias green tokens within the top-*k*; the rank-based control).
+- **Baselines.** KGW · SWEET (bias only at high-entropy positions) · MorphMark (adaptive bias strength) · **KGW-TK** (bias green tokens within the top-$$k$$; the rank-based control).
 - **Metrics.** Quality: PPL ratio and LLM-judge drop on French WritingPrompts. Detectability: worst-case z-score over {sampling temperatures, system prompts, FP8/INT4 quantization, 50% pruning, French fine-tuning}, each averaged over five seeds.
 </div>
 
@@ -245,22 +240,22 @@ Teacher bias and detector selection are distinct: a green top-1 token receives t
 
 | Teacher (Llama-3.1-8B) | PPL ratio ↓ | Judge score ↑ | Worst-case z-score ↑ |
 |:--|--:|--:|--:|
-| KGW, δ = 4 | 6.09 | 3.52 | 10.72 |
-| KGW, δ = 2 | 2.16 | 6.40 | 8.05 |
-| **KGW-NT, q = 50, δ = 4** | **1.04** | **7.40** | **10.05** |
+| KGW, $$\delta = 4$$ | 6.09 | 3.52 | 10.72 |
+| KGW, $$\delta = 2$$ | 2.16 | 6.40 | 8.05 |
+| **KGW-NT, $$q = 50$$, $$\delta = 4$$** | **1.04** | **7.40** | **10.05** |
 {: .nt-results-table }
 
-Tables 4–5 of the paper (base judge 7.51, KGW δ = 4 judge 3.52). Figure 3 uses Table 1 (base 7.76, KGW 3.73), which the paper reports separately.
+Tables 4–5 of the paper (base judge 7.51, KGW $$\delta = 4$$ judge 3.52). Figure 3 uses Table 1 (base 7.76, KGW 3.73), which the paper reports separately.
 {: .nt-source-note}
 
 <figure class="post-figure post-figure--panels post-figure--three-panels post-figure--wide">
   <div class="post-figure__scroll" tabindex="0" role="group" aria-label="Scrollable figure">
   <a href="/images/blog/near-tie-fingerprinting/frontier-ppl-judge.png" aria-label="Open detection–quality plots at full resolution"><img src="/images/blog/near-tie-fingerprinting/frontier-ppl-judge.png" alt="KGW-NT shifts the detection–quality frontier toward lower PPL ratios on Qwen-2.5-3B and Llama-3.1-8B, and toward a smaller LLM-judge drop on Llama-3.1-8B" loading="lazy"></a>
   </div>
-  <figcaption><b>Figure 8.</b> Detection–quality frontiers. Left and middle: PPL ratio on Qwen-2.5-3B and Llama-3.1-8B. Right: LLM-judge drop ΔJ = J<sub>base</sub> − J<sub>fp</sub> on Llama-3.1-8B. Each point is a teacher configuration; upper-left is better, and the dashed line marks z = 4. KGW-NT improves the frontier over all evaluated baselines under both quality metrics, including the rank-based KGW-TK control.</figcaption>
+  <figcaption><b>Figure 8.</b> Detection–quality frontiers. Left and middle: PPL ratio on Qwen-2.5-3B and Llama-3.1-8B. Right: LLM-judge drop \(\Delta J = J_{\mathrm{base}} - J_{\mathrm{fp}}\) on Llama-3.1-8B. Each point is a teacher configuration; upper-left is better, and the dashed line marks \(z = 4\). KGW-NT improves the frontier over every baseline under both quality metrics, including the rank-based KGW-TK control.</figcaption>
 </figure>
 
-Across the frontier, KGW-NT reaches higher worst-case z-scores at the same PPL ratio and the same LLM-judge drop, or lower degradation at the same detectability. The gain over KGW-TK shows that sparsity alone is not the explanation: a top-*k* cutoff can still admit tokens with large logit gaps. On Llama-3.1-8B, KGW-TK and KGW-NT (q = 30, δ = 4) have similar output entropy (1.05 vs. 1.03) but PPL ratios of 1.20 vs. 1.02.
+Across the frontier, KGW-NT reaches higher worst-case z-scores at the same PPL ratio or LLM-judge drop, and lower degradation at the same detectability. The gain over KGW-TK shows that sparsity alone is not the explanation: a top-$$k$$ cutoff can still admit tokens with large logit gaps. On Llama-3.1-8B, KGW-TK and KGW-NT ($$q = 30$$, $$\delta = 4$$) have similar output entropy (1.05 vs. 1.03) but PPL ratios of 1.20 vs. 1.02.
 
 <details class="post-more" markdown="1">
 <summary>All four models and both quality metrics</summary>
@@ -276,7 +271,7 @@ Across the frontier, KGW-NT reaches higher worst-case z-scores at the same PPL r
 
 ### Result 2: query-efficient detection at low distortion
 
-For each method and query budget N, we report the lowest PPL ratio among trained configurations whose worst-case z-score exceeds 4 within N queries. KGW-NT achieves the lowest PPL ratio at every evaluated budget. Larger budgets make sparser configurations detectable.
+For each method and query budget $$N$$, we report the lowest PPL ratio among trained configurations whose worst-case z-score exceeds 4 within $$N$$ queries. KGW-NT achieves the lowest PPL ratio at every evaluated budget. Larger budgets make sparser configurations detectable.
 
 <figure class="post-figure post-figure--panels post-figure--three-panels post-figure--wide">
   <div class="post-figure__scroll" tabindex="0" role="group" aria-label="Scrollable figure">
@@ -287,15 +282,15 @@ For each method and query budget N, we report the lowest PPL ratio among trained
 
 ### Result 3: near-tie combines with existing watermarking schemes
 
-Near-tie restricts the tokens receiving the bias. It can therefore be combined with SWEET’s selection of generation positions or MorphMark’s adaptive bias strength. Both combinations improve the detection–quality frontier in our evaluation.
+Near-tie restricts which tokens receive the bias, so it combines with SWEET’s selection of generation positions and with MorphMark’s adaptive bias strength. Both combinations improve the detection–quality frontier in our evaluation.
 
 <figure class="post-figure post-figure--panels post-figure--two-panels">
   <div class="post-figure__scroll" tabindex="0" role="group" aria-label="Scrollable figure">
   <a href="/images/blog/near-tie-fingerprinting/combine-ppl.png" aria-label="Open the combination plots at full resolution"><img src="/images/blog/near-tie-fingerprinting/combine-ppl.png" alt="SWEET and MorphMark frontiers with and without near-tie restriction" loading="lazy"></a>
   </div>
-  <figcaption><b>Figure 10.</b> SWEET and MorphMark with near-tie restriction on Llama-3.1-8B. We apply q ∈ {10, 30, 50, 70} to one representative configuration of each scheme and compare with its 12 original configurations.</figcaption>
+  <figcaption><b>Figure 10.</b> SWEET and MorphMark with near-tie restriction on Llama-3.1-8B. We apply \(q \in \{10, 30, 50, 70\}\) to one representative configuration of each scheme and compare with its original configurations.</figcaption>
 </figure>
 
 ## Conclusion
 
-Prior utility evaluation understates what watermark-based fingerprinting costs in generation quality. Because verification aggregates evidence across queries, the watermark teacher need not be dense, and at matched strength the bias belongs on tokens the base model already finds plausible. Near-tie restriction applies this with a single logit-gap threshold. More broadly, watermark teachers for model fingerprinting should be designed for how fingerprints are verified, not inherited from text watermarking.
+Prior utility evaluation understates what watermark-based fingerprinting costs in generation quality. Text watermarks are designed to be detectable from a single output, but fingerprint verification aggregates responses, so a sparser signal suffices. Near-tie restriction places that signal on green tokens close to the base model’s top prediction, reaching near-base quality at comparable detectability, and the gain carries over when it is combined with existing watermarking schemes. Watermark teachers for model fingerprinting should be designed for how fingerprints are verified, not inherited from text watermarking.
