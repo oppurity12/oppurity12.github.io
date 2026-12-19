@@ -423,6 +423,21 @@ html[data-theme="dark"] {
 .post-figure--svg svg,
 .post-figure--panels img { min-width: 0; }
 
+/* Phones: the wide SVG diagrams would shrink their labels to ~5px, so keep
+   them at a readable width and let the reader swipe sideways instead. */
+@media (max-width: 600px) {
+  .post-figure--svg svg { min-width: 720px; }
+
+  .post-figure--svg::before {
+    content: "Swipe to see the full figure →";
+    display: block;
+    margin-bottom: 0.4em;
+    font-size: 0.8125rem;
+    color: var(--blog-muted);
+    text-align: right;
+  }
+}
+
 .post-setup {
   font-size: 0.9375rem;
 
@@ -492,6 +507,7 @@ html[data-theme="dark"] {
   pre {
     margin: 0;
     padding: 1em;
+    padding-top: 2.75em; /* room for the Copy button so it never covers the first line */
     overflow-x: auto;
     border-radius: 6px;
     background: var(--blog-soft-bg);

@@ -108,6 +108,25 @@
     outline: none;
   }
   #theme-toggle i { pointer-events: none; }
+  #theme-toggle { margin-left: 1.5em; }
+
+  /* Phones: icons + theme toggle on the first row, page links on the second,
+     so nothing overlaps or runs off the right edge. */
+  @media (max-width: 560px) {
+    .masthead__inner-wrap {
+      flex-wrap: wrap;
+      row-gap: 0.6em;
+    }
+    .masthead__social { order: 1; }
+    #theme-toggle { order: 2; margin-left: auto; font-size: 1.25em; }
+    .masthead__inner-wrap .masthead__nav {
+      order: 3;
+      flex-basis: 100%;
+      margin-left: 0;
+    }
+    .masthead__nav ul { gap: 1.6em; }
+    body { padding-top: 96px; }
+  }
 
   /* Profile header — compact: photo floats right, name + bio wrap on the left */
   .profile-header {
